@@ -257,8 +257,8 @@ var ROBOT = (function () {
     var cab = pieza(an, 'ant1', 'nr-ant a1', S.ant[0]) + pieza(an, 'ant2', 'nr-ant a2', S.ant[1]) +
       im(cls, 'cabeza', H, 0, 0, ft) +
       '<g transform="translate(' + f(S.ojo[0]) + ' ' + f(S.ojo[1]) + ')"><g class="nr-ojo">' + im(oj.r, 'ojo_' + oj.v, oj.P['ojo_' + oj.v], 0, 0) + '</g>' +
-      '<clipPath id="nc' + id + '"><circle r="' + f(pw * .41) + '"/></clipPath><g clip-path="url(#nc' + id + ')"><g transform="translate(0 ' + f(-pw / 2) + ')"><g class="nr-parp' + dob + '" style="--pd:' + d + 's;--pdl:' + dl + 's">' +
-      im(cls, 'parpado', [-pw / 2, 0, pw, pw], 0, 0, ft) + '</g></g></g></g>' +
+      (!ch.parpadeo ? '' : '<clipPath id="nc' + id + '"><circle r="' + f(pw * .41) + '"/></clipPath><g clip-path="url(#nc' + id + ')"><g transform="translate(0 ' + f(-pw / 2) + ')"><g class="nr-parp' + dob + '" style="--pd:' + d + 's;--pdl:' + dl + 's">' +
+      im(cls, 'parpado', [-pw / 2, 0, pw, pw], 0, 0, ft) + '</g></g>') + '</g>' +
       pieza(bo, 'boca', 'nr-boca', S.boca) + pieza(cu, 'cuerno', 'nr-cuerno', S.cuerno);
     return '<g transform="translate(' + f(tx) + ' ' + f(ty) + ') scale(' + s.toFixed(5) + ')">' +
       pata(1) + pieza(co, 'cola', 'nr-cola', S.cola) +

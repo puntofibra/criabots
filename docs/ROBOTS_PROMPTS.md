@@ -433,3 +433,205 @@ Las piezas del despiece van bien separadas entre sí, sin tocarse, ordenadas en 
 pata3 (182,473) · pata4 (498,478) [patas lejanas, detrás] · cola (35,285) [la de Manu, volteada] · antena 2 (422,77) girada -15° · torso (136,275) · pata1 (96,505) · pata2 (356,485) [cercanas] · antena 1 (378,94) · cabeza (406,242) · ojo (485,322) · boca (420,409) · cuerno (561,136). El párpado no se ve: tapa el ojo al parpadear.
 Orden de capas: patas lejanas → cola → antenas → torso → patas cercanas → cabeza → ojo → párpado → boca → cuerno.
 Esta guía es además el CROMO versión 1 (Taladro, Radar, Maza), ya en el juego.
+
+
+## PROMPTS DE RAZA CON LA GUÍA 0 (adjuntar img/robots/guia0.png)
+El guía 0 es CROMO v1 (ojo, boca Mandíbula Hierro, cuerno Taladro, antenas Radar); su cola Maza es la cola v2 de Cromo.
+
+### PLASMA — versión 1
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza PLASMA: placas blancas con zonas de roca volcánica oscura agrietada por la que asoma lava naranja y roja brillante, metal ennegrecido por el calor, líneas de luz rojo-naranja (#ff4d2e y #ffb02e); los tres tubos del lomo de metal ennegrecido con la boca vacía (sin fuego).
+
+Piezas intercambiables de esta versión:
+- OJO "Brasa": lente de cristal naranja incandescente con pupila de brasa.
+- BOCA "Mordida Ígnea": mandíbula maciza con dientes al rojo vivo.
+- CUERNO "Cuerno Magma": cuerno grueso de roca con grietas de lava.
+- ANTENAS "Llama": dos antenas con una llama en la punta.
+- COLA "Cola Cometa": cola segmentada que termina en una bola de fuego.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### PLASMA — versión 2
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza PLASMA: placas blancas con zonas de roca volcánica oscura agrietada por la que asoma lava naranja y roja brillante, metal ennegrecido por el calor, líneas de luz rojo-naranja (#ff4d2e y #ffb02e); los tres tubos del lomo de metal ennegrecido con la boca vacía (sin fuego).
+
+Piezas intercambiables de esta versión:
+- OJO "Ascua": lente roja con anillos concéntricos como un horno.
+- BOCA "Escupefuego": mandíbula con una boquilla tipo lanzallamas.
+- CUERNO "Pico Brasa": pico afilado de metal al rojo.
+- ANTENAS "Mecha": dos mechas con chispas en la punta.
+- COLA "Látigo Ascua": cable largo y flexible con una chispa en la punta.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### VOLTIO — versión 1
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza VOLTIO: placas blancas y amarillas con franjas de advertencia, bobinas de cobre en las juntas, líneas de luz amarilla eléctrica (#ffe03a y #fff6a8); los tres tubos del lomo con bobinas de cobre y la boca vacía (sin rayos).
+
+Piezas intercambiables de esta versión:
+- OJO "Rayo": lente amarilla con un rayo en la pupila.
+- BOCA "Chispazo": mandíbula con dos electrodos que echan chispas.
+- CUERNO "Pararrayos": varilla metálica gruesa con una bola de cobre en la punta.
+- ANTENAS "Bobina": dos antenas en espiral de cobre.
+- COLA "Cable Cargado": cable grueso con un enchufe en la punta.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### VOLTIO — versión 2
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza VOLTIO: placas blancas y amarillas con franjas de advertencia, bobinas de cobre en las juntas, líneas de luz amarilla eléctrica (#ffe03a y #fff6a8); los tres tubos del lomo con bobinas de cobre y la boca vacía (sin rayos).
+
+Piezas intercambiables de esta versión:
+- OJO "Chispa": lente blanca con destellos amarillos.
+- BOCA "Pitido Sónico": mandíbula con una rejilla de altavoz.
+- CUERNO "Lanza Voltio": cuerno en forma de rayo en zigzag.
+- ANTENAS "Tesla": dos antenas con bolas metálicas tipo bobina Tesla.
+- COLA "Cola Relámpago": cola rígida en zigzag como un rayo.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### BIO — versión 1
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza BIO: placas blancas con zonas de corteza y musgo, hojas y brotes saliendo entre las juntas, líneas de luz verde (#19ff6a y #b6ff3a); los tres tubos del lomo con enredaderas alrededor y la boca vacía.
+
+Piezas intercambiables de esta versión:
+- OJO "Brote": lente verde con pupila en forma de semilla.
+- BOCA "Mordisco Savia": mandíbula de madera y metal con gotas de savia.
+- CUERNO "Espina Rosal": cuerno curvo con espinas.
+- ANTENAS "Hoja": dos antenas que terminan en hojas.
+- COLA "Cola Raíz": cola de raíces trenzadas.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### BIO — versión 2
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza BIO: placas blancas con zonas de corteza y musgo, hojas y brotes saliendo entre las juntas, líneas de luz verde (#19ff6a y #b6ff3a); los tres tubos del lomo con enredaderas alrededor y la boca vacía.
+
+Piezas intercambiables de esta versión:
+- OJO "Clorofila": lente verde lima con vetas de hoja.
+- BOCA "Brote Bucal": mandíbula con un brote verde que sale.
+- CUERNO "Bellota Blindada": cuerno con forma de bellota metálica.
+- ANTENAS "Musgo": dos antenas cortas cubiertas de musgo.
+- COLA "Liana": liana larga con una hoja en la punta.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### CUÁNTICO — versión 1
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza CUÁNTICO: placas blancas con paneles de cristal translúcido cian que dejan ver circuitos luminosos, cristales prismáticos incrustados, líneas de luz cian (#00e5ff y #8af9ff); los tres tubos del lomo con anillos de cristal y la boca vacía (sin haz de luz).
+
+Piezas intercambiables de esta versión:
+- OJO "Prisma": lente de cristal cian tallada como un prisma.
+- BOCA "Rayo Qubit": mandíbula con un núcleo de energía en el centro.
+- CUERNO "Fractal": cuerno de cristales que se ramifican.
+- ANTENAS "Cristal": dos antenas con cristales flotantes en la punta.
+- COLA "Cola Bucle": cola enrollada en forma de símbolo de infinito.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### CUÁNTICO — versión 2
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza CUÁNTICO: placas blancas con paneles de cristal translúcido cian que dejan ver circuitos luminosos, cristales prismáticos incrustados, líneas de luz cian (#00e5ff y #8af9ff); los tres tubos del lomo con anillos de cristal y la boca vacía (sin haz de luz).
+
+Piezas intercambiables de esta versión:
+- OJO "Qubit": lente con un átomo de órbitas dentro.
+- BOCA "Eco Cuántico": mandíbula con ondas concéntricas luminosas.
+- CUERNO "Punta Prisma": cuerno de un solo cristal largo y afilado.
+- ANTENAS "Onda": dos antenas onduladas.
+- COLA "Hélice Cuántica": cola que termina en una hélice de cristal.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### SOMBRA — versión 1
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza SOMBRA: placas negras y gris muy oscuro con brillo morado, bordes afilados como escamas, líneas de luz morada y magenta (#b14bff y #ff4fd8); los tres tubos del lomo oscuros con bordes en pico y la boca vacía (sin humo).
+
+Piezas intercambiables de esta versión:
+- OJO "Eclipse": lente negra con un anillo de luz magenta como un eclipse.
+- BOCA "Susurro Umbra": mandíbula estrecha con rejilla de la que sale niebla morada.
+- CUERNO "Asta Venenosa": cuerno curvo con gotas moradas en la punta.
+- ANTENAS "Asta": dos antenas finas y curvas como cuernos pequeños.
+- COLA "Aguijón": cola segmentada con aguijón.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### SOMBRA — versión 2
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza SOMBRA: placas negras y gris muy oscuro con brillo morado, bordes afilados como escamas, líneas de luz morada y magenta (#b14bff y #ff4fd8); los tres tubos del lomo oscuros con bordes en pico y la boca vacía (sin humo).
+
+Piezas intercambiables de esta versión:
+- OJO "Umbra": lente morada con pupila rasgada.
+- BOCA "Colmillo Nocturno": mandíbula con dos colmillos largos.
+- CUERNO "Cuerno Eclipse": cuerno con una media luna en la punta.
+- ANTENAS "Niebla": dos antenas que se deshacen en niebla morada.
+- COLA "Cola Espectro": cola fantasmal que se difumina en niebla.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
+
+### CROMO — versión 2
+```
+Te adjunto la GUÍA del robot-criatura (robot montado a la izquierda y despiece a la derecha). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que la guía: el robot montado a la izquierda y el despiece a la derecha, con las mismas piezas en el mismo sitio, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No dibujes el párpado.
+
+No cambies la silueta de la cabeza, el torso ni las patas, ni la posición de los anclajes: cambia la piel y los colores de todo el robot, y el diseño de las piezas intercambiables (ojo, boca, cuerno, antenas y cola), que deben tener un tamaño parecido y nacer del mismo sitio que en la guía.
+
+Raza CROMO: acero cromado gris plata y azul acero con remaches grandes y blindaje atornillado, igual que la guía, líneas de luz azul hielo (#9fc2e0 y #eef6ff); los tres tubos del lomo de acero con la boca vacía (sin humo).
+
+Piezas intercambiables de esta versión:
+- OJO "Acero": lente gris con mira telescópica.
+- BOCA "Triturador": mandíbula con rodillos dentados.
+- CUERNO "Ariete": cuerno ancho y plano como un ariete.
+- ANTENAS "Perno": dos antenas cortas tipo tornillo.
+- COLA "Cola Muelle": cola en forma de muelle metálico grueso.
+
+Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
+```
