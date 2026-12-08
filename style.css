@@ -1238,3 +1238,25 @@ html.modoPdf .gDos,html.modoPdf .gDatos,html.modoPdf .gTip,html.modoPdf .gClase,
 html.modoPdf .gTelMarco{width:230px}
 html.modoPdf body{background:#05060f!important}
 @media print{@page{size:A4;margin:0}html.modoPdf{background:#05060f;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* ===== robot modular (img/robots/<raza>) ===== */
+.rb .nr-torso{animation:nrResp 3s ease-in-out infinite}
+@keyframes nrResp{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.02)}}
+.rb .nr-cabeza{animation:nrCab 3s ease-in-out infinite}
+@keyframes nrCab{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg) translateY(-6px)}}
+.rb .nr-cola{animation:nrCola 2.6s ease-in-out infinite}
+@keyframes nrCola{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+.rb .nr-ant{animation:nrAnt 2.2s ease-in-out infinite}
+.rb .nr-ant.a2{animation-duration:2.6s;animation-delay:-.9s}
+@keyframes nrAnt{0%,100%{transform:rotate(-6deg)}35%{transform:rotate(7deg)}65%{transform:rotate(-2deg)}}
+.rb .nr-pata{animation:nrPata 3s ease-in-out infinite}
+.rb .nr-pata.cr.p2,.rb .nr-pata.lj.p1{animation-delay:-1.5s}
+@keyframes nrPata{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}50%{transform:rotate(0)}}
+.rb .nr-ojo{animation:nrMira 6s ease-in-out infinite}
+@keyframes nrMira{0%,40%,100%{transform:translate(0,0)}45%,70%{transform:translate(3px,-2px)}75%,90%{transform:translate(-2px,1px)}}
+.rb .nr-parp{transform:translateY(-270px);animation:nrParp var(--pd,5s) var(--pdl,0s) infinite}
+.rb .nr-parp.doble{animation-name:nrParp2}
+@keyframes nrParp{0%,92%,100%{transform:translateY(-270px)}95%{transform:translateY(0)}}
+@keyframes nrParp2{0%,86%,100%{transform:translateY(-270px)}89%,95%{transform:translateY(0)}92%{transform:translateY(-270px)}}
+.rb .nr-cuerno{animation:nrCuerno 3s ease-in-out infinite}
+@keyframes nrCuerno{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+.rb.quieto .nr-parp{transform:translateY(-270px)}
