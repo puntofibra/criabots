@@ -3,7 +3,39 @@
 Guía fija para rehacer piezas o **añadir razas nuevas** en el futuro.
 Plantilla aprobada: `img/robots/plantilla.png` (1536×1024, sin fondo). **Adjuntarla SIEMPRE** en ChatGPT con cada prompt.
 
-## 1. Reglas del sistema (no cambiar)
+
+> **ACTUALIZACIÓN (8-12-2026): el primer método NO sirvió.** Las piezas dibujadas por separado no encajaban (cuerno fuera de su hueco, cola saliendo de otro sitio con el hueco vacío, antenas sueltas, bocas como un pegote). Método nuevo: **KIT** = robot montado + despiece exacto en la MISMA imagen, y cada pieza TAPA su anclaje (placas planas + collares más grandes). Con el montado al lado, Claude calcula la posición exacta de cada pieza comparándola con el montado. Los prompts A/B/C de abajo quedan como referencia antigua.
+
+## PROMPT 0 v2 — KIT del chasis (montado + despiece)
+
+```
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo, canal alfa), formato horizontal 1536x1024: un KIT de piezas de un ROBOT-CRIATURA para un videojuego, todo dibujado a la MISMA ESCALA y en vista de PERFIL PURO (lateral exacto, sin perspectiva ni giro de tres cuartos), mirando hacia la DERECHA.
+
+Estilo: dibujo cartoon de videojuego móvil de alta calidad con contorno negro definido, robot futurista y simpático como un robot mascota: carcasa redondeada de placas blancas y gris claro brillante, juntas en gris oscuro, finas líneas de luz neutra blanco azulado (sin colores).
+
+MITAD IZQUIERDA: el robot MONTADO completo, cuadrúpedo compacto tipo perrito robot, de pie y quieto, con las 4 patas rectas apoyadas en una línea horizontal, cabeza grande y redondeada delante.
+
+MITAD DERECHA: el DESPIECE EXACTO de ese mismo robot: cada pieza suelta, idéntica a como está puesta en el montado (mismo tamaño, mismo dibujo y misma orientación, sin girarla), bien separadas y sin tocarse:
+- CABEZA sola (con su hueco del ojo vacío y sus placas de anclaje vacías)
+- TORSO solo (sin patas ni cola), con tres tubos de escape metálicos fijos en el lomo, con la boca del tubo vacía
+- PATA DELANTERA CERCANA, PATA TRASERA CERCANA, PATA DELANTERA LEJANA y PATA TRASERA LEJANA (las lejanas un poco más oscuras)
+- OJO, BOCA, CUERNO, ANTENA DE ATRÁS, ANTENA DE DELANTE y COLA
+- PÁRPADO
+
+Reglas de encaje (MUY IMPORTANTE, para poder intercambiar piezas entre robots):
+1. OJO: la cabeza tiene un hueco redondo grande; el ojo es una lente redonda con un aro metálico grueso un poco MÁS GRANDE que el hueco, que lo tapa entero.
+2. BOCA: en el morro, debajo del ojo, hay una placa de anclaje rectangular plana; la boca es un módulo de mandíbula que tapa esa placa entera y forma la parte de abajo del morro, integrada en la forma de la cabeza (no un parche pegado encima).
+3. CUERNO: sale de una placa redonda plana en lo alto de la frente; el cuerno tiene en su base un collar redondo un poco más grande que la placa, que la tapa entera.
+4. ANTENAS: dos placas redondas planas pequeñas arriba y detrás de la cabeza; cada antena tiene en su base un collar que tapa su placa entera.
+5. COLA: una placa redonda plana en la parte trasera del torso, a media altura; la cola nace de un collar que tapa esa placa entera y se extiende hacia atrás (hacia la izquierda).
+6. PATAS: cada pata se une al torso con una rótula redonda en su parte de arriba; las dos patas cercanas van por delante del torso y las dos lejanas por detrás.
+7. PÁRPADO: una tapa metálica con la forma exacta del hueco del ojo, del color de la carcasa.
+8. En el robot montado no se ve ningún hueco ni placa vacía: cada pieza tapa su anclaje.
+
+Fondo completamente transparente. Sin brillos, resplandor, halos ni sombras fuera del contorno, sin sombra en el suelo, sin texto, sin números, sin etiquetas y sin líneas de guía.
+```
+
+## 1. Reglas del sistema (método antiguo) (no cambiar)
 
 - **Un solo chasis** para todas las razas: misma silueta, postura (perfil mirando a la DERECHA) y huecos en el mismo sitio. Cada raza solo cambia piel y colores.
 - **Encajes estándar**:
