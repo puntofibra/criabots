@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · motor de combate por cartas (se ejecuta en el servidor: Motor.gs)
+   CRIABOTS · motor de combate por cartas (se ejecuta en el servidor: Motor.gs)
    Necesita CX (datos.js)
    ========================================================= */
 var MOTOR = (function () {
@@ -16,8 +16,8 @@ var MOTOR = (function () {
       var m = (opts.mult && opts.mult[l]) || 1;
       var L = { nombre: (opts.nombres && opts.nombres[l]) || (l ? 'Rival' : 'Tú'), en: EN_INI, mazo: [], mano: [], desc: [], cr: [] };
       eq.forEach(function (c, p) {
-        var s = CX.stats(c.genes), pv = Math.round(s.pv * m);
-        L.cr.push({ id: c.id, nom: c.nom, genes: c.genes, clase: c.genes.c, pv: pv, pvMax: pv, vel: s.vel, hab: s.hab, mor: s.mor, m: m, esc: 0, vivo: true,
+        var s = CX.stats(c.genes), sm = CX.sinergia ? CX.sinergia(c.genes).m : 1, pv = Math.round(s.pv * m * sm);
+        L.cr.push({ id: c.id, nom: c.nom, genes: c.genes, clase: c.genes.c, pv: pv, pvMax: pv, vel: s.vel, hab: s.hab, mor: s.mor, m: m * sm, esc: 0, vivo: true,
           est: { corr: 0, aturde: 0, roto: 0, miedo: 0, atkMas: 0, atkMenos: 0, velMas: 0, velMenos: 0, expuesto: 0 } });
         for (var s2 = 0; s2 < 4; s2++) for (var k = 0; k < 2; k++) L.mazo.push({ u: 'k' + (++B.uid), p: p, s: s2 });
       });

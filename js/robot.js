@@ -316,10 +316,11 @@ var ROBOT = (function () {
       '</g></svg>';
   }
   /* huevo con su clase (o '?' si no se conoce) */
+  var HV_R = 0.845;   // ancho/alto de img/huevo.webp
   function huevo(clase, opts) {
     opts = opts || {};
-    var id = 'h' + (++n), K = clase && CX.CLASES[clase] ? CX.CLASES[clase] : { col: '#19ff6a', col2: '#00e5ff' };
-    var h = 150, w = h * 465 / 466, x = 120 - w / 2, y = 202 - h;
+    var id = 'h' + (++n), K = { col: '#00e5ff', col2: '#8af9ff' };   // halo azul cian (como las juntas del huevo)
+    var h = 165, w = h * HV_R, x = 120 - w / 2, y = 202 - h;
     return '<svg class="rb huevo ' + (opts.cls || '') + '" viewBox="0 0 240 220" overflow="visible" xmlns="http://www.w3.org/2000/svg"><defs>' +
       '<radialGradient id="ha' + id + '" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="' + K.col + '" stop-opacity=".55"/><stop offset=".6" stop-color="' + K.col + '" stop-opacity=".18"/><stop offset="1" stop-color="' + K.col + '" stop-opacity="0"/></radialGradient></defs>' +
       '<radialGradient id="hs' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset=".55" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
@@ -330,7 +331,7 @@ var ROBOT = (function () {
       '<ellipse class="hv-aro a2" cx="120" cy="204" rx="38" ry="6" fill="none" stroke="' + K.col + '" stroke-width=".8" stroke-dasharray="3 6" opacity=".6"/>' +
       '<ellipse cx="120" cy="203" rx="30" ry="4.5" fill="url(#hs' + id + ')"/></g>' +
       '<ellipse class="hv-luz" cx="120" cy="118" rx="88" ry="104" fill="url(#ha' + id + ')"/>' +
-      '<g class="hv-cuerpo"><image href="img/huevo.webp?v=3" x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + h + '"/></g></svg>';
+      '<g class="hv-cuerpo"><image href="img/huevo.webp?v=4" x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + h + '"/></g></svg>';
   }
   return { svg: svg, huevo: huevo };
 })();

@@ -9,7 +9,7 @@ var FUEGO = (function () {
   'use strict';
   var cv, g, lista = [], tLista = 0, tPrev = 0, est = new WeakMap(), SPR = {};
   var R = Math.random, rnd = function (a, b) { return a + R() * (b - a); };
-  var MAXR = 18;
+  var MAXR = 30;
 
   function spr(col) {   // círculo luminoso precalculado
     if (SPR[col]) return SPR[col];
@@ -61,7 +61,17 @@ var FUEGO = (function () {
     if (t - tLista > .25) {   // refrescar qué criaturas se ven
       tLista = t;
       var capa = document.querySelector('.zoomCarta, .cIntro, .finCx, .busca');   // carta ampliada u otra pantalla encima: no se dibujan los efectos de detrás   // con una pantalla encima, solo los efectos de esa pantalla
-      lista = Array.prototype.slice.call(document.querySelectorAll('svg.rb[data-fx]:not(.quieto)')).filter(function (v) { return capa ? capa.contains(v) : visible(v); }).slice(0, MAXR);
+      lista = Array.prototype.slice.call(document.querySelectorAll('svg.rb[data-fx]:not(.quieto)')).filter(function (v) { return capa ? capa.contains(v) : visible(v); });
+      // primero las que más se ven (las tapadas por la barra de arriba, al final)
+      lista.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return Math.abs(ra.top + ra.height / 2 - innerHeight / 2) - Math.abs(rb.top + rb.height / 2 - innerHeight / 2); });
+      lista = lista.slice(0, MAXR);
+      lista.forEach(function (svg) {   // qué tubos se ven de verdad (no tapados por la barra, otra ventana o fuera de pantalla)
+        var tb = svg.querySelectorAll('.rb-tubo'); svg._tv = [];
+        for (var i = 0; i < tb.length; i++) {
+          var r = tb[i].firstChild.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, el = (x >= 0 && y >= 0 && x < innerWidth && y < innerHeight) ? document.elementFromPoint(x, y) : null;
+          svg._tv[i] = !!el && (svg.contains(el) || (svg.parentElement && svg.parentElement.contains(el)));
+        }
+      });
     }
     lista.forEach(function (svg) {
       if (!svg.isConnected) return;
@@ -69,6 +79,7 @@ var FUEGO = (function () {
       // criatura muerta en combate: el efecto también en gris clarito y apagado, como ella
       g.filter = svg.closest('.muerto') ? 'grayscale(1) brightness(1.1) opacity(.35)' : 'none';
       for (var i = 0; i < tubos.length; i++) {
+        if (svg._tv && svg._tv[i] === false) continue;
         var a = tubos[i].firstChild.getBoundingClientRect(), b = tubos[i].lastChild.getBoundingClientRect();
         var x = a.left + a.width / 2, y = a.top + a.height / 2, dx = b.left + b.width / 2 - x, dy = b.top + b.height / 2 - y;
         var u = Math.hypot(dx, dy) / 10; if (!u) continue;                  // píxeles por unidad del svg

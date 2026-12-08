@@ -123,6 +123,25 @@ var CX = (function () {
     s.pv = s.hp * 6 + 150;
     return s;
   }
+  /* ---------- sinergia genética (como en Axie: los puros son muy buenos y algunas mezclas son todavía mejores) ----------
+     Pura (6/6): x1,10 · Mezclas según su combinación de piezas dominantes (siempre la misma para la misma combinación):
+     20 % débil x0,86 · 60 % normal x0,95 · 15 % buena x1,04 · 5 % ÉLITE x1,16 (las más buscadas). */
+  var SINERGIA = {
+    pura:   { k: 'pura',   n: 'PURA',   m: 1.10, col: '#ffd23f' },
+    debil:  { k: 'debil',  n: 'DÉBIL',  m: 0.86, col: '#8a93a8' },
+    normal: { k: 'normal', n: 'NORMAL', m: 0.95, col: '#c9d2e6' },
+    buena:  { k: 'buena',  n: 'BUENA',  m: 1.04, col: '#19ff6a' },
+    elite:  { k: 'elite',  n: 'ÉLITE ★', m: 1.16, col: '#ff4fd8' }
+  };
+  function sinergia(genes) {
+    if (!genes || !genes.p) return SINERGIA.normal;
+    if (pureza(genes) === SLOTS.length) return SINERGIA.pura;
+    var t = genes.c + '|' + SLOTS.map(function (sl) { return genes.p[sl][0]; }).join('|'), h = 2166136261;
+    for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+    var u = (h >>> 0) / 4294967296;
+    return u < 0.20 ? SINERGIA.debil : u < 0.80 ? SINERGIA.normal : u < 0.95 ? SINERGIA.buena : SINERGIA.elite;
+  }
   function pureza(genes) {
     var n = 0; SLOTS.forEach(function (sl) { if (parteGen(genes.p[sl][0]).c === genes.c) n++; }); return n;
   }
@@ -209,7 +228,7 @@ var CX = (function () {
   return {
     etapa: etapa, ZONAS: ZONAS,
     CLASES: CLASES, LISTA_CLASES: LISTA_CLASES, SLOTS: SLOTS, SLOTS_CARTA: SLOTS_CARTA, NOM_SLOT: NOM_SLOT, CARTAS: CARTAS, EFECTOS: EFECTOS,
-    parteGen: parteGen, nombreParte: nombreParte, carta: carta, cartasDe: cartasDe, textoCarta: textoCarta, stats: stats, pureza: pureza, ventaja: ventaja,
+    parteGen: parteGen, nombreParte: nombreParte, carta: carta, cartasDe: cartasDe, textoCarta: textoCarta, stats: stats, pureza: pureza, sinergia: sinergia, SINERGIA: SINERGIA, ventaja: ventaja,
     rng: rng, genesAzar: genesAzar, cruzar: cruzar, probCria: probCria, validaGenes: validaGenes, REGLAS: REGLAS
   };
 })();

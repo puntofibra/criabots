@@ -1282,3 +1282,14 @@ html.modoPdf body{background:#05060f!important}
 @keyframes pflento3{0%{opacity:0}88.39%{opacity:0}88.40%{opacity:1}94.99%{opacity:1}95.00%{opacity:0}100%{opacity:0}}
 .rb .nr-pf.lento .f3{animation-name:pflento3}
 .rb.quieto .nr-pf g{opacity:0}
+
+/* sinergia genética */
+.sinergia{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;padding:7px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--zc) 55%,transparent);background:color-mix(in srgb,var(--zc) 12%,transparent)}
+.sinergia b{color:var(--zc);font-family:var(--fT,inherit);letter-spacing:.06em}
+.sinergia small{color:#c9d2e6;opacity:.85}
+.sinergia.s-elite{box-shadow:0 0 18px color-mix(in srgb,var(--zc) 45%,transparent);animation:sinElite 1.6s ease-in-out infinite}
+@keyframes sinElite{50%{box-shadow:0 0 30px color-mix(in srgb,var(--zc) 70%,transparent)}}
+.zTag{font-size:.72em;font-weight:800;color:var(--zc);border:1px solid var(--zc);border-radius:6px;padding:0 5px;letter-spacing:.04em;text-shadow:0 0 8px var(--zc)}
+/* sin barras de desplazamiento en las ventanas de huevo (las partículas se salían) */
+.mCaja:has(.eclosion){overflow:hidden}
+.mCaja:has(.eclosion) .mCont{overflow:hidden}

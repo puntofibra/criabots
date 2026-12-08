@@ -1,6 +1,6 @@
 /* ==========================================================
-   CRIATURIX · Futurmovil — API
-   Hoja: "criaturix"   ·   Archivos del proyecto: Code, Datos, Motor
+   CRIABOTS · Futurmovil — API
+   Hoja: "criaturix" (juego CRIABOTS)   ·   Archivos del proyecto: Code, Datos, Motor
    ========================================================== */
 const SHEET_ID = '16JWu2kQJLx7xOEQk9zoHwVTrzW5G9dUR_eRlxf4OdiY';
 const TZ = 'Europe/Madrid';
@@ -31,7 +31,7 @@ function responder_(out, cb) {
 function manejar_(p) {
   try {
     const f = ACCIONES[p.accion];
-    if (!f) return { ok: true, juego: 'CRIATURIX', google: !!GOOGLE_CLIENT_ID };
+    if (!f) return { ok: true, juego: 'CRIABOTS', google: !!GOOGLE_CLIENT_ID };
     return f(p);
   } catch (err) { return { ok: false, error: String(err && err.message || err) }; }
 }
@@ -218,12 +218,12 @@ function recuperar_(p) {
     const code = String(Math.floor(100000 + Math.random() * 900000)), row = f.rows[i];
     row[U.CodigoRec] = sha_(code + '|' + row[U.Id]); row[U.CodigoExpira] = String(Date.now() + 15 * 60 * 1000);
     guarda_(f.sh, i, row);
-    MailApp.sendEmail({ to: email, name: 'CRIATURIX · Futurmovil', subject: 'Tu código para recuperar la contraseña: ' + code,
+    MailApp.sendEmail({ to: email, name: 'CRIABOTS · Futurmovil', subject: 'Tu código para recuperar la contraseña: ' + code,
       htmlBody: mail_('Hola <b>' + row[U.Usuario] + '</b>, tu código para crear una contraseña nueva es:<p style="font-size:34px;letter-spacing:8px;font-weight:bold;color:#00e5ff;margin:14px 0">' + code + '</p><p style="color:#9cd">Caduca en 15 minutos. Si no lo has pedido tú, ignora este correo.</p>') });
   }
   return { ok: true };
 }
-function mail_(html) { return '<div style="font-family:Arial,sans-serif;background:#05060f;color:#e9fff1;padding:24px;border-radius:14px;max-width:480px"><h2 style="color:#19ff6a;margin:0 0 10px">CRIATURIX</h2>' + html + '</div>'; }
+function mail_(html) { return '<div style="font-family:Arial,sans-serif;background:#05060f;color:#e9fff1;padding:24px;border-radius:14px;max-width:480px"><h2 style="color:#19ff6a;margin:0 0 10px">CRIABOTS</h2>' + html + '</div>'; }
 function restablecer_(p) {
   const email = limpiaEmail_(p.email), code = String(p.codigo || '').trim();
   freno_('res_' + email, 6, 1800);
@@ -257,7 +257,7 @@ function pub_(r, verGenes) {
     creada: r[C.Creada] instanceof Date ? r[C.Creada].getTime() : 0, eclosion: num_(r[C.Eclosion]), estado: String(r[C.Estado] || ''), precio: num_(r[C.Precio]),
     inicial: r[C.Inicial] === 'SI', origen: String(r[C.Origen] || '') };
 }
-function nombreDe_(r) { return String(r[C.Nombre] || '') || ('Criaturix #' + r[C.Num]); }
+function nombreDe_(r) { return String(r[C.Nombre] || '') || ('Criabot #' + r[C.Num]); }
 function deUsuario_(rows, uid) { const out = []; rows.forEach((r, i) => { if (String(r[C.Dueno]) === uid) out.push(i); }); return out; }
 function yo_(p) {
   const s = sesion_(p.token), cr = criaturas_(), uid = String(s.row[U.Id]);
@@ -385,7 +385,7 @@ function comprar_(p) {
     r[C.Estado] = 'reservado'; guarda_(cr.sh, i, r);
     CacheService.getScriptCache().remove('mercado');
     try {
-      MailApp.sendEmail({ to: ADMIN_EMAIL, name: 'CRIATURIX', subject: '💰 Pedido ' + euros_(importe) + ' € de ' + s.row[U.Usuario],
+      MailApp.sendEmail({ to: ADMIN_EMAIL, name: 'CRIABOTS', subject: '💰 Pedido ' + euros_(importe) + ' € de ' + s.row[U.Usuario],
         htmlBody: mail_('<b>' + s.row[U.Usuario] + '</b> quiere comprar <b>' + nombreDe_(r) + '</b> (' + r[C.Tipo] + ') por <b>' + euros_(importe) + ' €</b>.<br>Vendedor: ' + (String(r[C.Dueno]) === TIENDA ? 'Tienda oficial' : r[C.DuenoNombre]) + '<br>Pedido: ' + id + '<p>Cuando recibas el pago en myPOS, confírmalo en el panel de administración.</p><p><a style="color:#00e5ff" href="' + WEB + '">' + WEB + '</a></p>') });
     } catch (e) {}
     return { ok: true, pedido: { id, importe, url: urlPago_(importe) } };
@@ -445,7 +445,7 @@ function recargar_(p) {
     const id = nuevoId_('PD-');
     shP.appendRow([id, new Date(), uid, s.row[U.Usuario], TIENDA, 'Recarga de créditos', '', 'creditos', cant, 'pendiente', '', '']);
     try {
-      MailApp.sendEmail({ to: ADMIN_EMAIL, name: 'CRIATURIX', subject: '💎 Recarga de ' + cant + ' créditos (' + euros_(cant) + ' €) de ' + s.row[U.Usuario],
+      MailApp.sendEmail({ to: ADMIN_EMAIL, name: 'CRIABOTS', subject: '💎 Recarga de ' + cant + ' créditos (' + euros_(cant) + ' €) de ' + s.row[U.Usuario],
         htmlBody: mail_('<b>' + s.row[U.Usuario] + '</b> quiere comprar <b>' + cant + ' créditos</b> por <b>' + euros_(cant) + ' €</b>.<br>Pedido: ' + id + '<p>Cuando recibas el pago en myPOS, confírmalo en el panel de administración y se le sumarán los créditos.</p><p><a style="color:#00e5ff" href="' + WEB + '">' + WEB + '</a></p>') });
     } catch (e) {}
     return { ok: true, pedido: { id, importe: cant, creditos: cant, url: urlPago_(cant) } };
@@ -633,7 +633,7 @@ function elegirBot_(yo) {
 function combateBot_(yo) {
   const bot = elegirBot_(yo), base = hashN_(bot.nom);
   const tope = Math.max(60, num_(PropertiesService.getScriptProperties().getProperty('num')));
-  const rival = [0, 1, 2].map(i => ({ id: 'b' + i, nom: 'Criaturix #' + (1 + (hashN_(bot.nom + i) % tope)), genes: CX.genesAzar(base + i * 7919, null, 0.4 + (base % 35) / 100) }));
+  const rival = [0, 1, 2].map(i => ({ id: 'b' + i, nom: 'Criabot #' + (1 + (hashN_(bot.nom + i) % tope)), genes: CX.genesAzar(base + i * 7919, null, 0.4 + (base % 35) / 100) }));
   const meta = { modo: 'pvp', rival: bot.nom, eloRival: bot.elo, mult: 1 };
   const B = MOTOR.crear([yo.eq, rival], { mult: [1, 1], nombres: [yo.nom, bot.nom] });
   B.meta = meta; B.t = Date.now(); B.bot = bot.nom;
@@ -826,7 +826,7 @@ function adminTotp_(p) {
   return { ok: true, admin: tokenAdmin_() };
 }
 function base32Nuevo_() { const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; const b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Date.now()); let s = ''; for (let i = 0; i < 32; i++) s += abc[(b[i] & 255) % 32]; return s; }
-function otpauth_() { const s = PropertiesService.getScriptProperties().getProperty('totp'); return 'otpauth://totp/CRIATURIX:admin?secret=' + s + '&issuer=CRIATURIX'; }
+function otpauth_() { const s = PropertiesService.getScriptProperties().getProperty('totp'); return 'otpauth://totp/CRIABOTS:admin?secret=' + s + '&issuer=CRIABOTS'; }
 function b32bytes_(s) {
   const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; let bits = '', out = [];
   s.replace(/=+$/, '').toUpperCase().split('').forEach(ch => { const v = abc.indexOf(ch); if (v >= 0) bits += ('00000' + v.toString(2)).slice(-5); });

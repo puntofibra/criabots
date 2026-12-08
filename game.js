@@ -385,7 +385,7 @@ function tcHTML(c, o) {
   return `<div class="tc ${o.cls || ''}" data-id="${c.id}" style="--cc:${huevo ? '#19ff6a' : colClase(c.clase)}">
     <span class="tcNum">#${c.num}</span>${etq}${dibujo(c)}
     <div class="tcNom">${esc(huevo ? (c.nombre || 'Huevo #' + c.num) : nomCr(c))}</div>
-    <div class="tcInfo">${huevo ? '<span class="clase" style="--cc:#56606c">Huevo</span>' : claseHTML(c.clase) + purezaHTML(g) + `<span>♥ ${c.crias}/${DATA.reglas.maxCrias || 7}</span>`}</div>
+    <div class="tcInfo">${huevo ? '<span class="clase" style="--cc:#56606c">Huevo</span>' : claseHTML(c.clase) + purezaHTML(g) + ((z => z.k === 'elite' || z.k === 'pura' ? `<span class="zTag" style="--zc:${z.col}">${z.k === 'elite' ? '★ ÉLITE' : 'PURA'}</span>` : '')(CX.sinergia(g))) + `<span>♥ ${c.crias}/${DATA.reglas.maxCrias || 7}</span>`}</div>
     ${o.mercado ? `<div class="tcPrecio">${euros(c.precio)} €</div><div class="tcInfo">${c.dueno === 'TIENDA' ? '<span style="color:var(--v)">★ Tienda oficial</span>' : 'de ' + esc(c.duenoNombre)}</div>` : ''}
   </div>`;
 }
@@ -662,7 +662,7 @@ const ICO = {
   tienda: '<svg viewBox="0 0 24 24"><path d="M3 9l2-6h14l2 6zM4 10h16v11H4zm5 3v6h6v-6z"/></svg>',
   robot: '<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="5"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg>'
 };
-const UIV = '?v=3', imU = (f, c) => `<img class="la ${c}" src="img/ui/${f}.webp${UIV}" alt="" draggable="false">`;
+const UIV = '?v=4', imU = (f, c) => `<img class="la ${c}" src="img/ui/${f}.webp${UIV}" alt="" draggable="false">`;
 const LOSA_FONDO = { aventura: 1, arena: 1, criaturas: 1, criadero: 1, mercado: 1, ranking: 1 };   // fondos ilustrados img/ui/fondo_<vista>.webp
 const COPA_SVG = '<img class="lCopa" src="img/ui/copa.webp?v=1" alt="" draggable="false">';
 const LOSA_ARTE = {
@@ -722,9 +722,13 @@ VISTAS.criaturas = div => {
   $('#fClase').onchange = e => { filtroCr.clase = e.target.value; pinta(); };
   pinta();
 };
+function sinergiaHTML(g) {
+  const z = CX.sinergia(g), pct = Math.round((z.m - 1) * 100);
+  return `<div class="sinergia s-${z.k}" style="--zc:${z.col}" title="Sinergia genética: multiplica su vida, su ataque, sus escudos y sus curas"><b>SINERGIA ${z.n}</b><small>${pct >= 0 ? '+' : ''}${pct} % de fuerza</small></div>`;
+}
 function statsHTML(g) {
   const s = CX.stats(g), max = { hp: 61, vel: 61, hab: 47, mor: 61 };
-  return `<div class="stats">${[['hp', 'VIDA', '#19ff6a', s.pv], ['vel', 'VELOCIDAD', '#ffd23f', s.vel], ['hab', 'HABILIDAD', '#00e5ff', s.hab], ['mor', 'MORAL', '#ff2bd6', s.mor]].map(([k, n, c, v]) =>
+  return sinergiaHTML(g) + `<div class="stats">${[['hp', 'VIDA', '#19ff6a', s.pv], ['vel', 'VELOCIDAD', '#ffd23f', s.vel], ['hab', 'HABILIDAD', '#00e5ff', s.hab], ['mor', 'MORAL', '#ff2bd6', s.mor]].map(([k, n, c, v]) =>
     `<div class="st" style="--sc:${c}"><b style="color:${c}">${v}</b><small>${n}</small><div class="bar"><i style="width:${Math.min(100, s[k] / max[k] * 100)}%"></i></div></div>`).join('')}</div>`;
 }
 function genesHTML(g) {
@@ -870,7 +874,7 @@ VISTAS.criadero = (div, idA) => {
   const t = setInterval(() => { if (VISTA !== 'criadero') return clearInterval(t); $$('#hvs .cuenta[data-t]').forEach(el => { const ms = +el.dataset.t - Date.now(); if (!/VENTA|RESERV/.test(el.textContent)) el.textContent = tiempo(ms); }); }, 1000);
 };
 /* eclosión: el huevo se va agrietando (6 fotogramas img/huevo/h0-h5), tiembla cada vez más y estalla */
-const HV_V = '?v=2';
+const HV_V = '?v=3';
 function eclosionar(c) {
   const m = modal(`<div class="eclosion hvSec"><div class="flashE"></div><div class="hvAnim" id="hvAnim"><i class="hvLuz"></i>${[0, 1, 2, 3, 4, 5].map(i => `<img src="img/huevo/h${i}.webp${HV_V}" alt="" class="f${i}${i ? '' : ' on'}" draggable="false">`).join('')}</div><canvas class="hvTrozos"></canvas></div>
     <h2 style="text-align:center;padding:0" id="eTit">Eclosionando…</h2><div id="eInfo"></div>`, { sinCerrar: true, cls: 'eclModal' });
@@ -1145,7 +1149,7 @@ document.addEventListener('pointerdown', () => Son.init(), { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ---- actualización automática: si hay una versión nueva, se recarga sola cuando no estás en combate ---- */
-const VERSION = 70;   // subir este número (y version.json) en cada actualización
+const VERSION = 71;   // subir este número (y version.json) en cada actualización
 let nuevaVersion = 0, actualizando = false, ultVer = 0;
 function compruebaVersion(forzar) {
   if (actualizando || (!forzar && Date.now() - ultVer < 30000)) return; ultVer = Date.now();
