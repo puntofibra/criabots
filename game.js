@@ -877,24 +877,25 @@ VISTAS.criadero = (div, idA) => {
   pinta();
   const t = setInterval(() => { if (VISTA !== 'criadero') return clearInterval(t); $$('#hvs .cuenta[data-t]').forEach(el => { const ms = +el.dataset.t - Date.now(); if (!/VENTA|RESERV/.test(el.textContent)) el.textContent = tiempo(ms); }); }, 1000);
 };
-/* eclosión: el huevo se va agrietando (5 fotogramas img/huevo/h0-h4), tiembla cada vez más y estalla */
-const HV_V = '?v=1';
+/* eclosión: el huevo se va agrietando (6 fotogramas img/huevo/h0-h5), tiembla cada vez más y estalla */
+const HV_V = '?v=2';
 function eclosionar(c) {
-  const m = modal(`<div class="eclosion hvSec"><div class="flashE"></div><div class="hvAnim" id="hvAnim"><i class="hvLuz"></i>${[0, 1, 2, 3, 4].map(i => `<img src="img/huevo/h${i}.webp${HV_V}" alt="" class="f${i}${i ? '' : ' on'}" draggable="false">`).join('')}</div><canvas class="hvTrozos"></canvas></div>
+  const m = modal(`<div class="eclosion hvSec"><div class="flashE"></div><div class="hvAnim" id="hvAnim"><i class="hvLuz"></i>${[0, 1, 2, 3, 4, 5].map(i => `<img src="img/huevo/h${i}.webp${HV_V}" alt="" class="f${i}${i ? '' : ' on'}" draggable="false">`).join('')}</div><canvas class="hvTrozos"></canvas></div>
     <h2 style="text-align:center;padding:0" id="eTit">Eclosionando…</h2><div id="eInfo"></div>`, { sinCerrar: true, cls: 'eclModal' });
   const an = $('#hvAnim', m), ec = $('.eclosion', m), fr = $$('img', an);
   let resp = null, listoAnim = false;
   const paso = (i, fuerza) => {
-    fr.forEach((f, j) => f.classList.toggle('on', j <= i));
+    fr.forEach((f, j) => f.classList.toggle('on', j === i));
     an.style.setProperty('--luz', (i * 0.25).toFixed(2)); an.className = 'hvAnim t' + fuerza;
     Son.grieta && Son.grieta(i); vib(20 + i * 25);
     an.classList.remove('golpe'); void an.offsetWidth; an.classList.add('golpe');
   };
   Son.estado(); an.className = 'hvAnim t1';
-  setTimeout(() => paso(1, 1), 700);
-  setTimeout(() => paso(2, 2), 1400);
-  setTimeout(() => paso(3, 3), 2100);
-  setTimeout(() => { paso(4, 4); listoAnim = true; if (resp) estalla(); }, 2750);
+  setTimeout(() => paso(1, 1), 600);
+  setTimeout(() => paso(2, 2), 1200);
+  setTimeout(() => paso(3, 3), 1800);
+  setTimeout(() => paso(4, 4), 2350);
+  setTimeout(() => { paso(5, 4); listoAnim = true; if (resp) estalla(); }, 2850);
   conSes('eclosionar', { id: c.id }).then(d => {
     if (!d.ok) { cerrarModal(); return toast(d.error, 'err'); }
     resp = d; if (listoAnim) estalla();
@@ -1152,7 +1153,7 @@ document.addEventListener('pointerdown', () => Son.init(), { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ---- actualización automática: si hay una versión nueva, se recarga sola cuando no estás en combate ---- */
-const VERSION = 66;   // subir este número (y version.json) en cada actualización
+const VERSION = 67;   // subir este número (y version.json) en cada actualización
 let nuevaVersion = 0, actualizando = false, ultVer = 0;
 function compruebaVersion(forzar) {
   if (actualizando || (!forzar && Date.now() - ultVer < 30000)) return; ultVer = Date.now();

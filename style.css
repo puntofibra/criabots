@@ -1054,15 +1054,15 @@ a.btn{text-decoration:none}
 
 /* ---------- eclosión con el huevo agrietándose ---------- */
 .hvSec{overflow:visible}
-.hvAnim{--luz:0;position:absolute;left:50%;top:50%;width:min(250px,62vw);aspect-ratio:501/587;translate:-50% -52%;z-index:2}
+.hvAnim{--luz:0;position:absolute;left:50%;top:50%;width:min(250px,62vw);aspect-ratio:508/526;translate:-50% -52%;z-index:2}
 .hvAnim img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s}
 .hvAnim img.on{opacity:1}
-.hvAnim .hvLuz{position:absolute;left:12%;right:6%;top:5%;bottom:0;border-radius:50%;background:radial-gradient(closest-side,rgba(120,255,170,calc(var(--luz)*.9)),rgba(25,255,106,calc(var(--luz)*.45)) 55%,transparent);filter:blur(18px);transform:scale(calc(1 + var(--luz)*.5));transition:all .4s}
+.hvAnim .hvLuz{position:absolute;left:12%;right:6%;top:5%;bottom:0;border-radius:50%;background:radial-gradient(closest-side,rgba(140,250,255,calc(var(--luz)*.9)),rgba(0,229,255,calc(var(--luz)*.45)) 55%,transparent);filter:blur(18px);transform:scale(calc(1 + var(--luz)*.5));transition:all .4s}
 .hvAnim.t1{animation:hvTiembla1 .5s ease-in-out infinite}
 .hvAnim.t2{animation:hvTiembla2 .35s ease-in-out infinite}
 .hvAnim.t3{animation:hvTiembla3 .22s ease-in-out infinite}
 .hvAnim.t4{animation:hvTiembla4 .1s linear infinite}
-.hvAnim.golpe img.on:last-of-type{filter:brightness(1.6) drop-shadow(0 0 18px #19ff6a)}
+.hvAnim.golpe img.on{filter:brightness(1.4) drop-shadow(0 0 18px #00e5ff)}
 .hvAnim img{transition:opacity .25s,filter .35s}
 @keyframes hvTiembla1{0%,100%{rotate:0deg}25%{rotate:-2deg}75%{rotate:2deg}}
 @keyframes hvTiembla2{0%,100%{rotate:0deg;translate:-50% -52%}25%{rotate:-4deg;translate:-51% -52%}75%{rotate:4deg;translate:-49% -52%}}
