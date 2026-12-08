@@ -1293,3 +1293,11 @@ html.modoPdf body{background:#05060f!important}
 /* sin barras de desplazamiento en las ventanas de huevo (las partículas se salían) */
 .mCaja:has(.eclosion){overflow:hidden}
 .mCaja:has(.eclosion) .mCont{overflow:hidden}
+/* iconos de navegación ilustrados */
+#nav .nIco{width:48px;height:48px;border-radius:14px}
+#nav .nIco img{width:44px;height:44px;display:block;pointer-events:none;filter:saturate(.75) brightness(.85);transition:filter .3s}
+#nav button.on .nIco img,#nav button:hover .nIco img{filter:none}
+#nav button.central .nIco{width:64px;height:64px;padding:0;background:none}
+#nav button.central .nIco img{width:64px;height:64px;filter:none;border-radius:18px}
+#nav button.central.on .nIco{background:none}
+#nav button.central .nIco,#nav button.central .nIco::before,#nav button.central .nIco::after{border-radius:20px}
