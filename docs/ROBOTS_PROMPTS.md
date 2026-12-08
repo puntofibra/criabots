@@ -396,6 +396,8 @@ Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin s
 
 ---
 
+## GUÍA 0 (aprobada por Manu): `img/robots/guia0.png` — salió con el prompt 0 v3 de abajo (bulldog robot). Adjuntarla en los prompts de raza.
+
 ## PROMPT 0 v3 (8-12-2026) — kit robusto con despiece "recortado" del montado
 El kit v2 montado por piezas no gustó (poco robusto, piezas que no casan). Se adjunta como referencia de estilo un robot antiguo (img/piezas/pura_cromo.webp / pura_plasma.webp en PNG).
 
