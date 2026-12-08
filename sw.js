@@ -1,6 +1,6 @@
-const CACHE = 'criaturix-v64';
-const ASSETS = ['./', 'index.html', 'style.css?v=33', 'js/fx.js?v=2', 'js/arena.js?v=2', 'game.js?v=46', 'combate.js?v=9', 'admin.js?v=6', 'js/guia.js?v=1', 'js/datos.js?v=1', 'js/robot.js?v=35', 'js/fuego.js?v=6', 'js/qrcode.min.js?v=1',
-  'manifest.json?v=2', 'img/logo.webp', 'img/icon-192.png?v=2', 'img/icon-512.png?v=2', 'img/icon-180.png?v=2', 'favicon.ico?v=2'];
+const CACHE = 'criabots-v65';
+const ASSETS = ['./', 'index.html', 'style.css?v=34', 'js/fx.js?v=3', 'js/arena.js?v=3', 'game.js?v=47', 'combate.js?v=10', 'admin.js?v=7', 'js/guia.js?v=2', 'js/datos.js?v=1', 'js/robot.js?v=36', 'js/fuego.js?v=7', 'js/qrcode.min.js?v=1',
+  'manifest.json?v=3', 'img/logo.webp', 'img/icon-192.png?v=3', 'img/icon-512.png?v=3', 'img/icon-180.png?v=3', 'favicon.ico?v=3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

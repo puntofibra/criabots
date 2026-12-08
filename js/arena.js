@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · ARENA DE COMBATE (fondo animado)
+   CRIABOTS · ARENA DE COMBATE (fondo animado)
    Cielo con nebulosas y estrellas, auroras, horizonte con sol de
    energía, suelo de rejilla hexagonal en perspectiva que avanza,
    pilares de energía, focos que barren, ascuas que suben y

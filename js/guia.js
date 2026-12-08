@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · Academia (guía oficial del jugador)
+   CRIABOTS · Academia (guía oficial del jugador)
    Se ve dentro del juego (VISTAS.guia) y es la misma página que se imprime al PDF.
    ========================================================= */
 (function () {
@@ -29,9 +29,9 @@
     /* ---------- portada ---------- */
     const portada = `<header class="gHero">
       <div class="gHeroFx"></div>
-      <div class="gHeroTxt"><span class="gKicker">GUÍA OFICIAL DEL JUGADOR</span><h1>ACADEMIA<br><em>CRIATURIX</em></h1>
+      <div class="gHeroTxt"><span class="gKicker">GUÍA OFICIAL DEL JUGADOR</span><h1>ACADEMIA<br><em>CRIABOTS</em></h1>
       <p>Todo lo que necesitas para pasar de novato a leyenda: clases, cartas, combates, cría de genes, mercado y los trucos de los mejores jugadores.</p>
-      ${pdf ? '<div class="gHeroPie">FuturMovil presenta · CRIATURIX · Cría · Combate · Colecciona</div>' : `<div class="gHeroBtns"><a class="btn oro grande" href="guia/criaturix-guia.pdf?v=1" download="Guia-CRIATURIX.pdf">⤓ DESCARGAR GUÍA EN PDF</a><button class="btn sec" id="gVolver">VOLVER A MIS CRIATURAS</button></div>`}</div>
+      ${pdf ? '<div class="gHeroPie">FuturMovil presenta · CRIABOTS · Cría · Combate · Colecciona</div>' : `<div class="gHeroBtns"><a class="btn oro grande" href="guia/criaturix-guia.pdf?v=1" download="Guia-CRIABOTS.pdf">⤓ DESCARGAR GUÍA EN PDF</a><button class="btn sec" id="gVolver">VOLVER A MIS CRIATURAS</button></div>`}</div>
       <div class="gHeroBots"><div class="gB1">${bot(pura('sombra', 0))}</div><div class="gB2">${bot(pura('voltio', 0))}</div><div class="gB3">${bot(pura('bio', 0))}</div></div>
     </header>`;
 
@@ -63,7 +63,7 @@
         <circle cx="210" cy="50" r="40" fill="rgba(255,77,46,.18)" stroke="${col('plasma')}" stroke-width="3"/><text x="210" y="46" fill="${col('plasma')}">PLASMA</text><text x="210" y="64" fill="${col('voltio')}">VOLTIO</text>
         <circle cx="90" cy="265" r="40" fill="rgba(25,255,106,.15)" stroke="${col('bio')}" stroke-width="3"/><text x="90" y="261" fill="${col('bio')}">BIO</text><text x="90" y="279" fill="${col('cromo')}">CROMO</text>
         <circle cx="330" cy="265" r="40" fill="rgba(177,75,255,.18)" stroke="${col('sombra')}" stroke-width="3"/><text x="330" y="261" fill="${col('cuantico')}" font-size="12">CUÁNTICO</text><text x="330" y="279" fill="${col('sombra')}">SOMBRA</text></g></svg>`;
-    const s2 = sec('02', 'clases', 'LAS 6 CLASES', 'Cada Criaturix pertenece a una clase. La clase decide sus estadísticas base, el tipo de cartas que usa y contra quién tiene ventaja.', `
+    const s2 = sec('02', 'clases', 'LAS 6 CLASES', 'Cada Criabot pertenece a una clase. La clase decide sus estadísticas base, el tipo de cartas que usa y contra quién tiene ventaja.', `
       <div class="gClases">${tarj}</div>
       <div class="gDos gCentro"><div class="gPanel"><h3>EL TRIÁNGULO DE VENTAJA</h3>${tri}</div><div>
         <p>Las clases van por parejas y cada pareja gana a otra:</p>
@@ -76,7 +76,7 @@
 
     /* ---------- 03 anatomía ---------- */
     const ej = mezcla('voltio', 0, { cuerno: 'plasma0', cola: 'sombra1' });
-    const s3 = sec('03', 'anatomia', 'ANATOMÍA DE UN CRIATURIX', 'Cada criatura está hecha de un cuerpo y 6 piezas. Las piezas deciden sus cartas y sus estadísticas.', `
+    const s3 = sec('03', 'anatomia', 'ANATOMÍA DE UN CRIABOT', 'Cada criatura está hecha de un cuerpo y 6 piezas. Las piezas deciden sus cartas y sus estadísticas.', `
       <div class="gDos gCentro"><div class="gAnat"><div class="gAnatBot">${bot(pura('cromo', 0))}</div>
         ${[['ojos', 'Ojos', 74, 40], ['antenas', 'Antenas', 40, 8], ['cuerno', 'Cuerno ⚔', 90, 18], ['boca', 'Boca ⚔', 84, 62], ['espalda', 'Espalda ⚔', 24, 30], ['cola', 'Cola ⚔', 8, 60]].map(([s, n, x, y]) => `<span class="gEtq" style="left:${x}%;top:${y}%">${n}</span>`).join('')}
         <p class="gPie">⚔ = pieza que da una carta de combate</p></div>
@@ -152,7 +152,7 @@
         ${tel('ranking', 'El ranking: arena y aventura')}</div></div>`);
 
     /* ---------- 08 criadero ---------- */
-    const s8 = sec('08', 'criadero', 'CRIADERO Y GENES', 'Junta dos criaturas y nacerá un huevo con una mezcla de sus genes. Aquí es donde se crean los mejores Criaturix.', `
+    const s8 = sec('08', 'criadero', 'CRIADERO Y GENES', 'Junta dos criaturas y nacerá un huevo con una mezcla de sus genes. Aquí es donde se crean los mejores Criabot.', `
       <div class="gDos">${tel('criadero', 'Elige dos padres y mira la probabilidad de cada pieza')}<div>
         <h3 class="gH3">LOS GENES OCULTOS</h3>
         <p>Cada pieza tiene 3 genes: el <b>dominante</b> (el que se ve) y dos <b>recesivos</b> escondidos (R1 y R2). Al criar, cada padre aporta:</p>
@@ -164,7 +164,7 @@
       <div class="gDos"><div class="gPanel"><h3>CUÁNTO CUESTA CRIAR</h3><p class="gPie" style="text-align:left">Chips que paga cada padre según las crías que ya ha tenido</p>
         <div class="gCoste">${coste.map((c, i) => `<div><small>${i}ª</small><b>${c}</b></div>`).join('')}</div>
         <p>Cada criatura puede criar como máximo <b>${R.maxCrias || 7} veces</b>. Las 3 criaturas iniciales no pueden criar.</p></div>
-        ${tip('Cuantas menos crías tiene un Criaturix, más barato cría y más vale en el mercado. ¡Cuida a tus mejores reproductores!', '🥚')}</div>`);
+        ${tip('Cuantas menos crías tiene un Criabot, más barato cría y más vale en el mercado. ¡Cuida a tus mejores reproductores!', '🥚')}</div>`);
 
     /* ---------- 09 mercado ---------- */
     const s9 = sec('09', 'mercado', 'MERCADO Y ECONOMÍA', 'Compra, vende e intercambia con otros jugadores. Hay tres monedas y cada una sirve para algo.', `
@@ -195,7 +195,7 @@
       ['Juega todos los días', 'Tus combates con premio se recargan cada día: no los dejes sin usar.']];
     const s10 = sec('10', 'pro', 'CONSEJOS PRO', 'Lo que saben los jugadores del top del ranking.', `<div class="gConsejos">${consejos.map(([t, d], i) => `<div><span>${String(i + 1).padStart(2, '0')}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
       <div class="gFinal"><div class="gFinalBots">${bot(pura('plasma', 0))}${bot(pura('cuantico', 0))}${bot(pura('cromo', 0))}</div><h2>¿LISTO PARA LA ARENA?</h2><p>Ahora ya sabes todo lo que hay que saber. ¡A combatir!</p>
-      ${pdf ? '<p class="gPie">puntofibra.github.io/criaturix</p>' : '<div class="gHeroBtns" style="justify-content:center"><button class="btn grande" id="gCombatir">⚔ COMBATIR</button><a class="btn oro" href="guia/criaturix-guia.pdf?v=1" download="Guia-CRIATURIX.pdf">⤓ DESCARGAR PDF</a></div>'}</div>`);
+      ${pdf ? '<p class="gPie">puntofibra.github.io/criaturix</p>' : '<div class="gHeroBtns" style="justify-content:center"><button class="btn grande" id="gCombatir">⚔ COMBATIR</button><a class="btn oro" href="guia/criaturix-guia.pdf?v=1" download="Guia-CRIABOTS.pdf">⤓ DESCARGAR PDF</a></div>'}</div>`);
 
     return `<div class="guia ${pdf ? 'gPdf' : ''}">${portada}${pdf ? '' : indice}${s1}${s2}${s3}${s4}${s5}${s6}${s7}${s8}${s9}${s10}</div>`;
   }

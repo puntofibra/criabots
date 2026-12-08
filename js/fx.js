@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · efectos de combate (partículas en canvas, temblor, destellos)
+   CRIABOTS · efectos de combate (partículas en canvas, temblor, destellos)
    ========================================================= */
 'use strict';
 const FX = (() => {

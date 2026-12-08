@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · Futurmovil — juego (interfaz)
+   CRIABOTS · Futurmovil — juego (interfaz)
    ========================================================= */
 'use strict';
 const CFG = {
@@ -21,7 +21,7 @@ function store(k, v) { try { localStorage.setItem('cx_' + k, JSON.stringify(v));
 function load(k, d) { try { const v = localStorage.getItem('cx_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
 const esMovil = matchMedia('(pointer:coarse)').matches;
 const colClase = c => (CX.CLASES[c] || {}).col || '#00e5ff';
-const nomCr = c => c.nombre || ('Criaturix #' + c.num);
+const nomCr = c => c.nombre || ('Criabot #' + c.num);
 function tiempo(ms) {
   if (ms <= 0) return '¡Listo!';
   const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
@@ -414,7 +414,7 @@ function comprarCreditos() {
     conSes('recargar', { cantidad: c }).then(d => {
       ocupado(b, false); if (!d.ok) return toast(d.error, 'err');
       Son.moneda && Son.moneda();
-      const waTxt = `Hola, soy ${SES.perfil.usuario} y he pagado ${euros(c)} € por ${fmt(c)} créditos en CRIATURIX, pero todavía no me han llegado. Pedido: ${d.pedido.id}`;
+      const waTxt = `Hola, soy ${SES.perfil.usuario} y he pagado ${euros(c)} € por ${fmt(c)} créditos en CRIABOTS, pero todavía no me han llegado. Pedido: ${d.pedido.id}`;
       const m2 = modal(`<div class="pago crCompra"><h2 style="padding:0">RECARGA DE ${fmt(c)} CRÉDITOS</h2><div class="imp">${euros(c)} €</div>
         <a class="btn oro grande bloque" id="crPagar" href="${d.pedido.url}" target="_blank" rel="noopener">PAGAR CON myPOS · ${euros(c)} €</a>
         <div class="crPasos"><div><b>1</b><span>Paga <b>${euros(c)} €</b> en la ventana de myPOS que se ha abierto.</span></div>
@@ -432,7 +432,7 @@ function comprarCreditos() {
 const ICO_POWER = '<svg viewBox="0 0 24 24"><path d="M12 3v8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
 function salirJuego() {
   try { Son.click(); } catch (e) {}
-  const m = modal(`<div class="salirJ"><div class="sjIco">${ICO_POWER}</div><h2>¿Salir de CRIATURIX?</h2><p class="nota">Tu progreso está guardado. Podrás volver cuando quieras.</p>
+  const m = modal(`<div class="salirJ"><div class="sjIco">${ICO_POWER}</div><h2>¿Salir de CRIABOTS?</h2><p class="nota">Tu progreso está guardado. Podrás volver cuando quieras.</p>
     <div class="acciones"><button class="btn rojo" id="sjSi">SALIR DEL JUEGO</button><button class="btn sec" id="sjNo">SEGUIR JUGANDO</button></div></div>`);
   $('#sjNo', m).onclick = () => cerrarModal();
   $('#sjSi', m).onclick = () => {
@@ -441,7 +441,7 @@ function salirJuego() {
     setTimeout(() => {   // si el navegador no deja cerrar la ventana, pantalla de despedida
       if (document.querySelector('.adios')) return;
       const d = document.createElement('div'); d.className = 'adios';
-      d.innerHTML = `<img src="img/logo_criaturix.webp?v=2" alt="CRIATURIX"><b>¡HASTA PRONTO!</b><small>Ya puedes cerrar esta ventana</small><button class="btn" id="adVolver">VOLVER A JUGAR</button>`;
+      d.innerHTML = `<img src="img/logo_criabots.webp?v=1" alt="CRIABOTS"><b>¡HASTA PRONTO!</b><small>Ya puedes cerrar esta ventana</small><button class="btn" id="adVolver">VOLVER A JUGAR</button>`;
       document.body.appendChild(d); $('#adVolver', d).onclick = () => location.reload();
     }, 350);
   };
@@ -488,7 +488,7 @@ VISTAS.login = div => {
     <div class="lHero">
       <img class="lLogo" id="lLogo" src="img/logo.webp" alt="Futurmovil">
       <div class="lPresenta">PRESENTA</div>
-      <h1 class="lCx"><img src="img/logo_criaturix.webp?v=2" alt="CRIATURIX"></h1>
+      <h1 class="lCx"><img src="img/logo_criabots.webp?v=1" alt="CRIABOTS"></h1>
       <div class="lLema">Cría · Combate · Colecciona</div>
       <div class="lDesfile">${ROBOT.svg(g1)}${ROBOT.svg(g2)}${ROBOT.svg(g3)}</div>
     </div>
@@ -608,10 +608,10 @@ let promptInstalar = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalar = e; });
 function instalar() {
   Son.init(); Son.click();
-  if (matchMedia('(display-mode: standalone)').matches) return toast('Ya tienes CRIATURIX instalado ✓', 'ok');
+  if (matchMedia('(display-mode: standalone)').matches) return toast('Ya tienes CRIABOTS instalado ✓', 'ok');
   if (promptInstalar) { promptInstalar.prompt(); promptInstalar.userChoice.then(() => promptInstalar = null); return; }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  modal(`<h2>Instalar CRIATURIX</h2>${ios ? `<ol class="pasos"><li>Abre esta página en <b>Safari</b>.</li><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>«Añadir a pantalla de inicio»</b> y pulsa <b>Añadir</b>.</li></ol>`
+  modal(`<h2>Instalar CRIABOTS</h2>${ios ? `<ol class="pasos"><li>Abre esta página en <b>Safari</b>.</li><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>«Añadir a pantalla de inicio»</b> y pulsa <b>Añadir</b>.</li></ol>`
     : `<ol class="pasos"><li>Abre el menú del navegador (⋮ arriba a la derecha).</li><li>Pulsa <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li></ol>`}<p class="nota">Así lo tendrás como una app más, a pantalla completa.</p>`);
 }
 /* cartel de instalación al abrir el juego si no está instalado */
@@ -622,7 +622,7 @@ function cartelInstalar() {
   const d = document.createElement('div'); d.className = 'cInst';
   d.innerHTML = `<div class="ciFondo"></div><div class="ciCaja">
     <div class="ciArte"><img src="img/compartir.jpg?v=1" alt=""><i class="ciBrillo"></i>${Array.from({ length: 14 }, (_, i) => `<b class="ciChispa" style="--x:${Math.round(Math.random() * 100)}%;--d:${(Math.random() * 3).toFixed(2)}s;--t:${(2.4 + Math.random() * 2).toFixed(2)}s"></b>`).join('')}</div>
-    <div class="ciTxt"><small>EXPERIENCIA COMPLETA</small><h3>Instala CRIATURIX</h3>
+    <div class="ciTxt"><small>EXPERIENCIA COMPLETA</small><h3>Instala CRIABOTS</h3>
     <p>Llévate tus criaturas contigo: juega a <b>pantalla completa</b>, ábrelo con <b>un solo toque</b> desde tu pantalla de inicio y recibe las <b>actualizaciones automáticas</b>.</p>
     <div class="ciBtns"><button class="btn grande" id="ciSi">⤓ INSTALAR EN ESTE EQUIPO</button><button class="btn sec" id="ciNo">CONTINUAR SIN INSTALAR</button></div></div></div>`;
   document.body.appendChild(d);
@@ -635,24 +635,24 @@ function cartelInstalar() {
 setTimeout(cartelInstalar, 1600);
 function compartir() {
   Son.init(); Son.click();
-  const txt = '¡Juega conmigo a CRIATURIX! 🤖⚡ Cría, combate y gana dinero real con criaturas robot.', url = CFG.URL;
+  const txt = '¡Juega conmigo a CRIABOTS! 🤖⚡ Cría, combate y gana dinero real con criaturas robot.', url = CFG.URL;
   if (navigator.share) {   // intenta compartir la ilustración junto al enlace
-    const sinImg = () => navigator.share({ title: 'CRIATURIX', text: txt, url }).catch(() => {});
+    const sinImg = () => navigator.share({ title: 'CRIABOTS', text: txt, url }).catch(() => {});
     return fetch('img/compartir.jpg?v=1').then(r => r.blob()).then(b => {
-      const f = new File([b], 'criaturix.jpg', { type: 'image/jpeg' });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ title: 'CRIATURIX', text: txt + '\n' + url, files: [f] }).catch(e => { if (e && e.name !== 'AbortError') sinImg(); });
+      const f = new File([b], 'criabots.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ title: 'CRIABOTS', text: txt + '\n' + url, files: [f] }).catch(e => { if (e && e.name !== 'AbortError') sinImg(); });
       return sinImg();
     }).catch(sinImg);
   }
-  const c = modal(`<h2>Compartir CRIATURIX</h2><div class="acciones">
+  const c = modal(`<h2>Compartir CRIABOTS</h2><div class="acciones">
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + url)}">WhatsApp</a>
-    <a class="btn cian" href="mailto:?subject=CRIATURIX&body=${encodeURIComponent(txt + '\n' + url)}">Correo</a>
+    <a class="btn cian" href="mailto:?subject=CRIABOTS&body=${encodeURIComponent(txt + '\n' + url)}">Correo</a>
     <a class="btn sec" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}">Telegram</a>
     <button class="btn sec" id="bCopiar">Copiar enlace</button></div>`);
   $('#bCopiar', c).onclick = () => { navigator.clipboard.writeText(url).then(() => toast('Enlace copiado', 'ok')); };
 }
 function bienvenida() {
-  modal(`<div style="text-align:center"><h2 style="padding:0">¡BIENVENIDO A CRIATURIX!</h2>
+  modal(`<div style="text-align:center"><h2 style="padding:0">¡BIENVENIDO A CRIABOTS!</h2>
     <div class="rivales">${DATA.criaturas.slice(0, 3).map(c => dibujo(c)).join('')}</div>
     <p class="nota" style="margin:10px 0">Estas son tus <b>3 criaturas iniciales</b>. Con ellas puedes combatir en la <b>Aventura</b> y en la <b>Arena</b> para ganar <b>chips</b>.</p>
     <p class="nota">Consigue más criaturas en el <b>Mercado</b>, críalas en el <b>Criadero</b> y vende los huevos y crías: ganarás <b>créditos</b> con cada venta.</p>
@@ -703,7 +703,7 @@ VISTAS.inicio = div => {
       ${losa('criaturas', 'MIS CRIATURAS', `${DATA.criaturas.filter(c => c.tipo === 'criatura').length} criaturas · ${DATA.criaturas.filter(c => c.tipo === 'huevo').length} huevos`, '#00e5ff', 'robot')}
       ${losa('criadero', 'CRIADERO', huevosListos ? `¡${huevosListos} huevo${huevosListos > 1 ? 's' : ''} listo${huevosListos > 1 ? 's' : ''}!` : 'Cría nuevas criaturas', '#ffd23f', 'huevo', '', huevosListos ? '¡LISTO!' : '')}
       ${losa('mercado', 'MERCADO', 'Compra y vende criaturas y huevos', '#b14bff', 'tienda')}
-      ${losa('ranking', 'RANKING', 'Los mejores de CRIATURIX', '#ff4d2e', 'copa')}
+      ${losa('ranking', 'RANKING', 'Los mejores de CRIABOTS', '#ff4d2e', 'copa')}
     </div></div>`;
   $$('[data-ir]', div).forEach(b => b.onclick = () => ir(b.dataset.ir));
   $$('#esc .rb', div).forEach((r, i) => r.onclick = () => detalle(eq[i].id));
@@ -1152,7 +1152,7 @@ document.addEventListener('pointerdown', () => Son.init(), { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ---- actualización automática: si hay una versión nueva, se recarga sola cuando no estás en combate ---- */
-const VERSION = 64;   // subir este número (y version.json) en cada actualización
+const VERSION = 65;   // subir este número (y version.json) en cada actualización
 let nuevaVersion = 0, actualizando = false, ultVer = 0;
 function compruebaVersion(forzar) {
   if (actualizando || (!forzar && Date.now() - ultVer < 30000)) return; ultVer = Date.now();
@@ -1163,7 +1163,7 @@ function libreParaActualizar() { return VISTA !== 'combate' && $('#modal').class
 function intentaActualizar() {
   if (!nuevaVersion || actualizando || !libreParaActualizar()) return;
   actualizando = true;
-  const ov = document.createElement('div'); ov.className = 'actualiza'; ov.innerHTML = '<div class="aRueda"></div><b>ACTUALIZANDO</b><small>Nueva versión de CRIATURIX</small>'; document.body.appendChild(ov);
+  const ov = document.createElement('div'); ov.className = 'actualiza'; ov.innerHTML = '<div class="aRueda"></div><b>ACTUALIZANDO</b><small>Nueva versión de CRIABOTS</small>'; document.body.appendChild(ov);
   (async () => {
     try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (e) {}
     try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}

@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · pantalla de combate
+   CRIABOTS · pantalla de combate
    ========================================================= */
 'use strict';
 const Combate = (() => {

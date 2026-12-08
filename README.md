@@ -1,4 +1,4 @@
-# CRIATURIX · Futurmovil
+# CRIABOTS · Futurmovil
 
 Juego de criaturas robot por cartas (cría, combate, mercado).
 

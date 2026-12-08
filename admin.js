@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · panel de administración
+   CRIABOTS · panel de administración
    Acceso: mantener ENTRAR 3 s, 10 toques al logo o botón PANEL ADMIN
    Llave NFC (Android) · QR para el ordenador
    ========================================================= */
@@ -142,7 +142,7 @@ const Admin = (() => {
     c.innerHTML = `<div class="editor"><div class="edVis"><div class="detVis" id="eVis"></div><div id="eStats"></div>
       <div class="panel" style="margin-top:10px">
         <div class="chips" style="margin-bottom:10px"><button class="chip" id="eAzar">🎲 Aleatoria</button><button class="chip" id="ePura">★ Pura</button></div>
-        <label class="campo"><span>Nombre (opcional)</span><input id="eNom" maxlength="20" placeholder="Criaturix #…"></label>
+        <label class="campo"><span>Nombre (opcional)</span><input id="eNom" maxlength="20" placeholder="Criabot #…"></label>
         <label class="campo"><span>Qué vender</span><select id="eTipo"><option value="criatura">Esta criatura</option><option value="huevo">Huevo con esta criatura dentro</option><option value="sorpresa">Huevos sorpresa (al azar)</option></select></label>
         <label class="campo"><span>Genes ocultos (R1, R2)</span><select id="eOcu"><option value="iguales">Iguales a los visibles (crías predecibles)</option><option value="azar">Al azar</option></select></label>
         <div style="display:flex;gap:8px"><label class="campo" style="flex:1"><span>Precio €</span><input id="ePre" inputmode="decimal" placeholder="9,99"></label><label class="campo" style="width:96px"><span>Cantidad</span><input id="eCan" type="number" min="1" max="20" value="1"></label></div>

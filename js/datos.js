@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · Futurmovil — datos del juego
+   CRIABOTS · Futurmovil — datos del juego
    (este mismo archivo se usa en el navegador y en Apps Script como Datos.gs)
    ========================================================= */
 var CX = (function () {

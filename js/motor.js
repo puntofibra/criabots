@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · motor de combate por cartas (se ejecuta en el servidor: Motor.gs)
+   CRIABOTS · motor de combate por cartas (se ejecuta en el servidor: Motor.gs)
    Necesita CX (datos.js)
    ========================================================= */
 var MOTOR = (function () {

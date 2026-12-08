@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · dibujo de las criaturas robot (SVG por piezas)
+   CRIABOTS · dibujo de las criaturas robot (SVG por piezas)
    robotSVG(genes, {clase extra}) -> cadena SVG. Mira a la derecha.
    ========================================================= */
 var ROBOT = (function () {

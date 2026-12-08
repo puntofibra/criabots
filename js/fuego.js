@@ -1,5 +1,5 @@
 /* =========================================================
-   CRIATURIX · efectos de espalda que salen por los tubos
+   CRIABOTS · efectos de espalda que salen por los tubos
    Un único canvas encima de la página dibuja, con mezcla aditiva,
    el efecto de cada criatura visible (como el fuego de Lucas 5G).
    Cada <svg class="rb" data-fx="clase"> lleva 3 marcadores .rb-tubo
