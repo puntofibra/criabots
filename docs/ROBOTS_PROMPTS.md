@@ -691,3 +691,125 @@ El ojo (el aro metálico y la lente) tiene que ser EXACTAMENTE igual en los 4 fo
 
 Los 8 fotogramas en una cuadrícula regular de 4 columnas y 2 filas, todos del mismo tamaño, bien separados y sin tocarse. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombras, sin texto y sin números.
 ```
+
+## COLAS en S (adjuntar img/robots/guia_cola.png). Hueco de la cola en el montaje de la guía 0: (150,450)
+
+**Colas de Plasma**
+```
+Te adjunto la GUÍA DE LA COLA de mi robot-criatura: el robot gris sin cola, con un círculo rojo que marca el hueco de la parte trasera del cuerpo donde se enchufa la cola, y a la derecha una cola gris de ejemplo con la forma que quiero: forma de S, con un collar redondo en su base (marcado en rojo).
+
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con DOS FILAS:
+- Fila de arriba: a la izquierda, el MISMO robot gris de la guía (sin cambiarle nada: misma forma, tamaño, colores y posición) con la cola "Cola Cometa" puesta; a la derecha, esa misma cola suelta.
+- Fila de abajo: igual, pero con la cola "Látigo Ascua".
+
+Cómo es cada cola:
+- Nace de un collar redondo metálico, del mismo tamaño que el círculo rojo, que se enchufa justo en ese hueco de la parte trasera del cuerpo (el collar tapa el hueco entero).
+- Tiene FORMA DE S: sale del cuerpo hacia atrás (hacia la izquierda) bajando un poco, hace una curva y sube, terminando con la punta arriba y hacia atrás, como en el ejemplo. Gruesa en la base y más fina hacia la punta.
+- La cola suelta de la derecha es EXACTAMENTE igual que la puesta (mismo tamaño, mismo dibujo y misma orientación), con su collar a la derecha.
+
+Raza PLASMA, con piel de placas blancas con roca volcánica agrietada y lava naranja y roja, metal ennegrecido:
+- Cola "Cola Cometa": cola segmentada de roca con grietas de lava que termina en una bola de fuego.
+- Cola "Látigo Ascua": cable flexible de metal ennegrecido con grietas de lava y una chispa encendida en la punta.
+
+Mismo estilo cartoon de alta calidad que el robot, con contorno negro. No dibujes el círculo rojo ni ninguna marca de la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números.
+```
+
+**Colas de Voltio**
+```
+Te adjunto la GUÍA DE LA COLA de mi robot-criatura: el robot gris sin cola, con un círculo rojo que marca el hueco de la parte trasera del cuerpo donde se enchufa la cola, y a la derecha una cola gris de ejemplo con la forma que quiero: forma de S, con un collar redondo en su base (marcado en rojo).
+
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con DOS FILAS:
+- Fila de arriba: a la izquierda, el MISMO robot gris de la guía (sin cambiarle nada: misma forma, tamaño, colores y posición) con la cola "Cable Cargado" puesta; a la derecha, esa misma cola suelta.
+- Fila de abajo: igual, pero con la cola "Cola Relámpago".
+
+Cómo es cada cola:
+- Nace de un collar redondo metálico, del mismo tamaño que el círculo rojo, que se enchufa justo en ese hueco de la parte trasera del cuerpo (el collar tapa el hueco entero).
+- Tiene FORMA DE S: sale del cuerpo hacia atrás (hacia la izquierda) bajando un poco, hace una curva y sube, terminando con la punta arriba y hacia atrás, como en el ejemplo. Gruesa en la base y más fina hacia la punta.
+- La cola suelta de la derecha es EXACTAMENTE igual que la puesta (mismo tamaño, mismo dibujo y misma orientación), con su collar a la derecha.
+
+Raza VOLTIO, con piel de metal amarillo con franjas de advertencia negras y bobinas de cobre:
+- Cola "Cable Cargado": cable grueso negro con anillos amarillos que termina en un enchufe metálico.
+- Cola "Cola Relámpago": segmentos amarillos en zigzag como un rayo que termina en una punta de rayo.
+
+Mismo estilo cartoon de alta calidad que el robot, con contorno negro. No dibujes el círculo rojo ni ninguna marca de la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números.
+```
+
+**Colas de Bio**
+```
+Te adjunto la GUÍA DE LA COLA de mi robot-criatura: el robot gris sin cola, con un círculo rojo que marca el hueco de la parte trasera del cuerpo donde se enchufa la cola, y a la derecha una cola gris de ejemplo con la forma que quiero: forma de S, con un collar redondo en su base (marcado en rojo).
+
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con DOS FILAS:
+- Fila de arriba: a la izquierda, el MISMO robot gris de la guía (sin cambiarle nada: misma forma, tamaño, colores y posición) con la cola "Cola Raíz" puesta; a la derecha, esa misma cola suelta.
+- Fila de abajo: igual, pero con la cola "Liana".
+
+Cómo es cada cola:
+- Nace de un collar redondo metálico, del mismo tamaño que el círculo rojo, que se enchufa justo en ese hueco de la parte trasera del cuerpo (el collar tapa el hueco entero).
+- Tiene FORMA DE S: sale del cuerpo hacia atrás (hacia la izquierda) bajando un poco, hace una curva y sube, terminando con la punta arriba y hacia atrás, como en el ejemplo. Gruesa en la base y más fina hacia la punta.
+- La cola suelta de la derecha es EXACTAMENTE igual que la puesta (mismo tamaño, mismo dibujo y misma orientación), con su collar a la derecha.
+
+Raza BIO, con piel de metal blanco con corteza, musgo y hojas verdes:
+- Cola "Cola Raíz": raíces de madera trenzadas con hojas verdes.
+- Cola "Liana": liana verde con hojas que termina en una hoja grande.
+
+Mismo estilo cartoon de alta calidad que el robot, con contorno negro. No dibujes el círculo rojo ni ninguna marca de la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números.
+```
+
+**Colas de Cromo**
+```
+Te adjunto la GUÍA DE LA COLA de mi robot-criatura: el robot gris sin cola, con un círculo rojo que marca el hueco de la parte trasera del cuerpo donde se enchufa la cola, y a la derecha una cola gris de ejemplo con la forma que quiero: forma de S, con un collar redondo en su base (marcado en rojo).
+
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con DOS FILAS:
+- Fila de arriba: a la izquierda, el MISMO robot gris de la guía (sin cambiarle nada: misma forma, tamaño, colores y posición) con la cola "Cola Muelle" puesta; a la derecha, esa misma cola suelta.
+- Fila de abajo: igual, pero con la cola "Maza".
+
+Cómo es cada cola:
+- Nace de un collar redondo metálico, del mismo tamaño que el círculo rojo, que se enchufa justo en ese hueco de la parte trasera del cuerpo (el collar tapa el hueco entero).
+- Tiene FORMA DE S: sale del cuerpo hacia atrás (hacia la izquierda) bajando un poco, hace una curva y sube, terminando con la punta arriba y hacia atrás, como en el ejemplo. Gruesa en la base y más fina hacia la punta.
+- La cola suelta de la derecha es EXACTAMENTE igual que la puesta (mismo tamaño, mismo dibujo y misma orientación), con su collar a la derecha.
+
+Raza CROMO, con piel de acero cromado gris plata con remaches y luces azul hielo:
+- Cola "Cola Muelle": muelle metálico grueso de acero.
+- Cola "Maza": segmentos de acero que terminan en una bola de pinchos metálica.
+
+Mismo estilo cartoon de alta calidad que el robot, con contorno negro. No dibujes el círculo rojo ni ninguna marca de la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números.
+```
+
+**Colas de Cuántico**
+```
+Te adjunto la GUÍA DE LA COLA de mi robot-criatura: el robot gris sin cola, con un círculo rojo que marca el hueco de la parte trasera del cuerpo donde se enchufa la cola, y a la derecha una cola gris de ejemplo con la forma que quiero: forma de S, con un collar redondo en su base (marcado en rojo).
+
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con DOS FILAS:
+- Fila de arriba: a la izquierda, el MISMO robot gris de la guía (sin cambiarle nada: misma forma, tamaño, colores y posición) con la cola "Cola Bucle" puesta; a la derecha, esa misma cola suelta.
+- Fila de abajo: igual, pero con la cola "Hélice Cuántica".
+
+Cómo es cada cola:
+- Nace de un collar redondo metálico, del mismo tamaño que el círculo rojo, que se enchufa justo en ese hueco de la parte trasera del cuerpo (el collar tapa el hueco entero).
+- Tiene FORMA DE S: sale del cuerpo hacia atrás (hacia la izquierda) bajando un poco, hace una curva y sube, terminando con la punta arriba y hacia atrás, como en el ejemplo. Gruesa en la base y más fina hacia la punta.
+- La cola suelta de la derecha es EXACTAMENTE igual que la puesta (mismo tamaño, mismo dibujo y misma orientación), con su collar a la derecha.
+
+Raza CUÁNTICO, con piel de placas blancas con cristal translúcido cian y circuitos luminosos:
+- Cola "Cola Bucle": segmentos blancos con cristal cian cuya punta se enrolla formando un bucle de infinito.
+- Cola "Hélice Cuántica": doble hélice de cristal cian que termina en un cristal afilado.
+
+Mismo estilo cartoon de alta calidad que el robot, con contorno negro. No dibujes el círculo rojo ni ninguna marca de la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números.
+```
+
+**Colas de Sombra**
+```
+Te adjunto la GUÍA DE LA COLA de mi robot-criatura: el robot gris sin cola, con un círculo rojo que marca el hueco de la parte trasera del cuerpo donde se enchufa la cola, y a la derecha una cola gris de ejemplo con la forma que quiero: forma de S, con un collar redondo en su base (marcado en rojo).
+
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con DOS FILAS:
+- Fila de arriba: a la izquierda, el MISMO robot gris de la guía (sin cambiarle nada: misma forma, tamaño, colores y posición) con la cola "Aguijón" puesta; a la derecha, esa misma cola suelta.
+- Fila de abajo: igual, pero con la cola "Cola Espectro".
+
+Cómo es cada cola:
+- Nace de un collar redondo metálico, del mismo tamaño que el círculo rojo, que se enchufa justo en ese hueco de la parte trasera del cuerpo (el collar tapa el hueco entero).
+- Tiene FORMA DE S: sale del cuerpo hacia atrás (hacia la izquierda) bajando un poco, hace una curva y sube, terminando con la punta arriba y hacia atrás, como en el ejemplo. Gruesa en la base y más fina hacia la punta.
+- La cola suelta de la derecha es EXACTAMENTE igual que la puesta (mismo tamaño, mismo dibujo y misma orientación), con su collar a la derecha.
+
+Raza SOMBRA, con piel de metal negro con bordes afilados y luces moradas y magenta:
+- Cola "Aguijón": cola segmentada negra con bordes afilados que termina en un aguijón morado.
+- Cola "Cola Espectro": niebla morada fantasmal que sale del collar y se difumina en la punta.
+
+Mismo estilo cartoon de alta calidad que el robot, con contorno negro. No dibujes el círculo rojo ni ninguna marca de la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números.
+```
