@@ -352,18 +352,10 @@ const ICO_SLOT = {   // iconos del tipo de pieza (esquina de la carta)
 };
 const ARTE_V2 = { cuerno: 1, cola: 1, boca: 1 };   // piezas con dibujo propio de la variante 2 en las cartas
 const ARTE_CORTE = { espalda: [20, 0, 420, 330] };   // recorte del cuerpo (marco 1024x907) para la espalda: los cañones
-function arteCarta(k) {
-  const c = CX.CLASES[k.clase] ? k.clase : 'cromo', v = '?v=12';
-  let img;
-  if (k.slot === 'espalda') {
-    const [x, y, w, h] = ARTE_CORTE.espalda, esc = 100 / w;   // background que enseña la zona de los cañones
-    img = `<i class="kImg corte" style="background-image:url(img/piezas/cuerpo_${c}.webp${v});background-size:${1024 * esc}% auto;background-position:${x / (1024 - w) * 100}% ${y / (907 - h) * 100}%;aspect-ratio:${w}/${h}"></i><i class="kFx"></i>`;
-  } else {
-    const f = { boca: 'cara_boca_', cuerno: 'cuerno_', cola: 'cola_', ojos: 'cara_ojo_' }[k.slot] || 'cuerno_';
-    const var2 = ARTE_V2[k.slot] && /1$/.test(String(k.id || '')) ? '_2' : '';   // dibujo de la variante 2 si ya existe
-    img = `<img class="kImg" src="img/piezas/${f}${c}${var2}.webp${v}" alt="" loading="lazy">`;
-  }
-  return `<div class="kArte s-${k.slot}">${img}</div>`;
+function arteCarta(k) {   // arte de la carta: la pieza del robot modular (img/cartas/<pieza>_<clase>_<variante>.webp)
+  const c = CX.CLASES[k.clase] ? k.clase : 'cromo', v = /1$/.test(String(k.id || '')) ? '2' : '1';
+  const sl = { boca: 'boca', cuerno: 'cuerno', cola: 'cola', espalda: 'espalda' }[k.slot] || 'cuerno';
+  return `<div class="kArte s-${k.slot}"><img class="kImg" src="img/cartas/${sl}_${c}_${v}.webp?v=1" alt="" loading="lazy">${k.slot === 'espalda' ? '<i class="kFx"></i>' : ''}</div>`;
 }
 function cartaHTML(k, o) {
   o = o || {};
@@ -670,7 +662,7 @@ const ICO = {
   tienda: '<svg viewBox="0 0 24 24"><path d="M3 9l2-6h14l2 6zM4 10h16v11H4zm5 3v6h6v-6z"/></svg>',
   robot: '<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="5"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg>'
 };
-const UIV = '?v=2', imU = (f, c) => `<img class="la ${c}" src="img/ui/${f}.webp${UIV}" alt="" draggable="false">`;
+const UIV = '?v=3', imU = (f, c) => `<img class="la ${c}" src="img/ui/${f}.webp${UIV}" alt="" draggable="false">`;
 const LOSA_FONDO = { aventura: 1, arena: 1, criaturas: 1, criadero: 1, mercado: 1, ranking: 1 };   // fondos ilustrados img/ui/fondo_<vista>.webp
 const COPA_SVG = '<img class="lCopa" src="img/ui/copa.webp?v=1" alt="" draggable="false">';
 const LOSA_ARTE = {
@@ -1153,7 +1145,7 @@ document.addEventListener('pointerdown', () => Son.init(), { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ---- actualización automática: si hay una versión nueva, se recarga sola cuando no estás en combate ---- */
-const VERSION = 68;   // subir este número (y version.json) en cada actualización
+const VERSION = 69;   // subir este número (y version.json) en cada actualización
 let nuevaVersion = 0, actualizando = false, ultVer = 0;
 function compruebaVersion(forzar) {
   if (actualizando || (!forzar && Date.now() - ultVer < 30000)) return; ultVer = Date.now();

@@ -706,7 +706,7 @@ body.hitstop .rb *{animation-play-state:paused!important}
 .carta .kArte::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 9px,rgba(255,255,255,.035) 9px 10px);pointer-events:none}
 .carta .kArte::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(7,10,22,.85),transparent);pointer-events:none}
 .carta .kImg{position:absolute;left:50%;top:52%;translate:-50% -50%;z-index:1;height:80%;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6)) drop-shadow(0 0 8px color-mix(in srgb,var(--cc) 55%,transparent));transition:transform .3s}
-.carta .s-cola .kImg{height:88%;rotate:-14deg}
+.carta .s-cola .kImg{height:90%}
 .carta .s-cuerno .kImg{height:88%}
 .carta .s-boca .kImg{height:72%}
 .carta .kImg.corte{display:block;height:90%;width:auto;max-width:none;background-repeat:no-repeat}
