@@ -1242,7 +1242,7 @@ html.modoPdf body{background:#05060f!important}
 .rb .nr-torso{animation:nrResp 3s ease-in-out infinite}
 @keyframes nrResp{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.02)}}
 .rb .nr-cabeza{animation:nrCab 3s ease-in-out infinite}
-@keyframes nrCab{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg) translateY(-6px)}}
+@keyframes nrCab{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg) translateY(-3px)}}
 .rb .nr-cola{animation:nrCola 2.6s ease-in-out infinite}
 @keyframes nrCola{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
 .rb .nr-ant{animation:nrAnt 2.2s ease-in-out infinite}
@@ -1253,10 +1253,10 @@ html.modoPdf body{background:#05060f!important}
 @keyframes nrPata{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}50%{transform:rotate(0)}}
 .rb .nr-ojo{animation:nrMira 6s ease-in-out infinite}
 @keyframes nrMira{0%,40%,100%{transform:translate(0,0)}45%,70%{transform:translate(3px,-2px)}75%,90%{transform:translate(-2px,1px)}}
-.rb .nr-parp{transform:translateY(-270px);animation:nrParp var(--pd,5s) var(--pdl,0s) infinite}
+.rb .nr-parp{transform:scaleY(0);animation:nrParp var(--pd,5s) var(--pdl,0s) infinite}
 .rb .nr-parp.doble{animation-name:nrParp2}
-@keyframes nrParp{0%,92%,100%{transform:translateY(-270px)}95%{transform:translateY(0)}}
-@keyframes nrParp2{0%,86%,100%{transform:translateY(-270px)}89%,95%{transform:translateY(0)}92%{transform:translateY(-270px)}}
+@keyframes nrParp{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@keyframes nrParp2{0%,86%,100%{transform:scaleY(0)}89%,95%{transform:scaleY(1)}92%{transform:scaleY(0)}}
 .rb .nr-cuerno{animation:nrCuerno 3s ease-in-out infinite}
 @keyframes nrCuerno{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
-.rb.quieto .nr-parp{transform:translateY(-270px)}
+.rb.quieto .nr-parp{transform:scaleY(0)}

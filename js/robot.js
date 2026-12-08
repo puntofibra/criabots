@@ -233,37 +233,36 @@ var ROBOT = (function () {
 
   /* =========== ROBOT MODULAR (chasis común + piezas que encajan; img/robots/<raza>/) ===========
      Guía y prompts: docs/ROBOTS_PROMPTS.md. Coordenadas en px de las láminas originales. */
-  var NR = {"plasma":{"chasis":{"torso":[100,300,813,527],"cabeza":[793,84,584,532],"patas":[["pata2",460,762,-145,-73,218,380,1],["pata3",840,756,-145,-73,219,380,1],["pata1",322,767,-145,-73,232,387,0],["pata4",732,768,-145,-73,237,384,0]],"parpado":[-124.66000000000001,-126.5,249.32000000000002,253.0],"S":{"ojo":[1147,345],"boca":[1203,499],"cuerno":[1217,164],"ant":[[896,192],[1033,126]],"cola":[176,644],"cuello":[870,553],"tubos":[[361,392,-10],[507,362,-7],[660,344,-4]]}},"piezas":{"ojo_1":[-123.0,-128.2,246.0,256.5],"boca_1":[-116.2,-56.9,232.4,113.9],"cuerno_1":[-32.0,-222.0,266,295],"cola_1":[-390.0,-225.0,417,297],"ant1_a":[-64.0,-276.9,128,301],"ant1_b":[-64.0,-276.0,128,300],"ojo_2":[-123.0,-129.2,246.0,258.4],"boca_2":[-121.7,-63.6,243.4,127.1],"cuerno_2":[-30.0,-215.0,280,287],"cola_2":[-375.0,-205.0,401,267],"ant2_a":[-71.0,-223.6,142,243],"ant2_b":[-66.0,-227.2,132,247]}}};
-  var NRV = 1;   // versión de las imágenes (cache)
-  var NR_ON = false;   // apagado hasta tener el KIT nuevo (el primer montaje no convenció)
+  var NR = {"plasma":{"chasis":{"torso":[260,230,352,317],"cabeza":[513.9,159.3,269,251],"patas":[["pata2",419,493,-72.3,-40,163,209,1],["pata4",574,492,-69.3,-40,160,209,1],["pata1",381,503,-81.5,-40,165,208,0],["pata3",536,502,-74.3,-40,159,209,0]],"S":{"ojo":[636.2,290.4],"boca":[722.8,355.9],"cuerno":[702.4,207.7],"ant":[[590.4,201.7],[634.2,191.6]],"cola":[285.8,426.9],"cuello":[573.1,355.1],"tubos":[[383,270,-6],[447,258,-3],[522,261,0]]},"parpado":[146.0,137.7],"suelo":667,"x0":260,"x1":782.9},"piezas":{"ojo_1":[-73.0,-73.0,146.0,146.0],"boca_1":[-94.0,-51.0,188,102],"cuerno_1":[-68.6,-147.9,130,172],"cola_1":[-222,-81.2,245,165],"ant1_1":[-40.7,-169.2,101,199],"ant2_1":[-35.1,-132.6,81,156],"ojo_2":[-73.5,-74.5,147.0,149.1],"boca_2":[-97.0,-50.0,194,100],"cuerno_2":[-70.1,-147.1,130,171],"cola_2":[-251,-67.2,274,134],"ant1_2":[-40.9,-172.5,108,203],"ant2_2":[-34.1,-140.2,79,165]}}};
+  var NRV = 2;   // versión de las imágenes (cache)
+  var NR_ON = true;
   function svgNuevo(genes, opts, cls, pp, id) {
     var D = NR[cls], ch = D.chasis, S = ch.S, f = function (v) { return (+v).toFixed(1); };
-    var s = 188 / (ch.cabeza[0] + ch.cabeza[2] - ch.torso[0]), tx = 124 - (ch.torso[0] + ch.cabeza[0] + ch.cabeza[2]) / 2 * s, ty = 201 - 1078 * s;
+    var s = 190 / (ch.suelo - ch.cabeza[1] + 110), tx = 124 - (ch.x0 - 140 + ch.x1) / 2 * s, ty = 201 - ch.suelo * s;
     var tinte = TINTE[genes.col || 0], ft = tinte ? ' style="filter:' + tinte + '"' : '';
     var im = function (raza, k, b, x0, y0, est) { return '<image href="img/robots/' + raza + '/' + k + '.webp?v=' + NRV + '" x="' + f(x0 + b[0]) + '" y="' + f(y0 + b[1]) + '" width="' + f(b[2]) + '" height="' + f(b[3]) + '"' + (est || '') + '/>'; };
     // pieza de un hueco: de la raza del gen si ya está dibujada; si no, la de la raza del cuerpo
-    var pz = function (sl) { var c = NR[pp[sl].c] ? pp[sl].c : cls, v = pp[sl].v === 1 ? '2' : '1'; return { r: c, v: v, P: NR[c].piezas }; };
+    var pz = function (sl) { var c = NR[pp[sl].c] ? pp[sl].c : cls; return { r: c, v: pp[sl].v === 1 ? '2' : '1', P: NR[c].piezas }; };
     var en = function (p, cl, cont) { return '<g transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><g class="' + cl + '">' + cont + '</g></g>'; };
+    var pieza = function (q, k, cl, p) { return en(p, cl, im(q.r, k + '_' + q.v, q.P[k + '_' + q.v], 0, 0)); };
     var pata = function (lejos) {
       return ch.patas.filter(function (q) { return q[7] === lejos; }).map(function (q, i) {
         return en([q[1], q[2]], 'nr-pata ' + (lejos ? 'lj' : 'cr') + (i ? ' p2' : ' p1'), im(cls, q[0], [q[3], q[4], q[5], q[6]], 0, 0, lejos ? ' style="filter:brightness(.72) ' + (tinte || '') + '"' : ft));
       }).join('');
     };
     var co = pz('cola'), an = pz('antenas'), oj = pz('ojos'), bo = pz('boca'), cu = pz('cuerno');
-    var tb = (ch.torso[0] + ch.torso[2] / 2), tbY = ch.torso[1] + ch.torso[3];
-    var tubos = S.tubos.map(function (t) { return '<g transform="translate(' + t[0] + ' ' + t[1] + ') rotate(' + t[2] + ')"><g class="rb-tubo"><circle r="3" opacity="0"/><circle cy="' + f(-10 / s) + '" r="3" opacity="0"/></g></g>'; }).join('');
-    var antena = function (k, i) { return en(S.ant[i], 'nr-ant a' + (i + 1), im(an.r, 'ant' + an.v + '_' + k, an.P['ant' + an.v + '_' + k], 0, 0)); };
-    var d = (3 + Math.random() * 3).toFixed(2), dl = (-Math.random() * 6).toFixed(2), dob = Math.random() < .35 ? ' doble' : '';
-    var cab = antena('a', 0) + antena('b', 1) +
-      im(cls, 'cabeza', ch.cabeza, 0, 0, ft) +
-      '<g transform="translate(' + S.ojo[0] + ' ' + S.ojo[1] + ')"><g class="nr-ojo">' + im(oj.r, 'ojo_' + oj.v, oj.P['ojo_' + oj.v], 0, 0) + '</g>' +
-      '<clipPath id="nc' + id + '"><circle r="126"/></clipPath><g clip-path="url(#nc' + id + ')"><g class="nr-parp' + dob + '" style="--pd:' + d + 's;--pdl:' + dl + 's">' + im(cls, 'parpado', ch.parpado, 0, 0, ft) + '</g></g></g>' +
-      en(S.boca, 'nr-boca', im(bo.r, 'boca_' + bo.v, bo.P['boca_' + bo.v], 0, 0)) +
-      en(S.cuerno, 'nr-cuerno', im(cu.r, 'cuerno_' + cu.v, cu.P['cuerno_' + cu.v], 0, 0));
+    var T = ch.torso, H = ch.cabeza, tb = T[0] + T[2] / 2, tbY = T[1] + T[3];
+    var tubos = S.tubos.map(function (t) { return '<g transform="translate(' + t[0] + ' ' + t[1] + ') rotate(' + t[2] + ')"><g class="rb-tubo"><circle r="2" opacity="0"/><circle cy="' + f(-10 / s) + '" r="2" opacity="0"/></g></g>'; }).join('');
+    var pw = ch.parpado[0], d = (3 + Math.random() * 3).toFixed(2), dl = (-Math.random() * 6).toFixed(2), dob = Math.random() < .35 ? ' doble' : '';
+    var cab = pieza(an, 'ant1', 'nr-ant a1', S.ant[0]) + pieza(an, 'ant2', 'nr-ant a2', S.ant[1]) +
+      im(cls, 'cabeza', H, 0, 0, ft) +
+      '<g transform="translate(' + f(S.ojo[0]) + ' ' + f(S.ojo[1]) + ')"><g class="nr-ojo">' + im(oj.r, 'ojo_' + oj.v, oj.P['ojo_' + oj.v], 0, 0) + '</g>' +
+      '<clipPath id="nc' + id + '"><circle r="' + f(pw * .41) + '"/></clipPath><g clip-path="url(#nc' + id + ')"><g transform="translate(0 ' + f(-pw / 2) + ')"><g class="nr-parp' + dob + '" style="--pd:' + d + 's;--pdl:' + dl + 's">' +
+      im(cls, 'parpado', [-pw / 2, 0, pw, pw], 0, 0, ft) + '</g></g></g></g>' +
+      pieza(bo, 'boca', 'nr-boca', S.boca) + pieza(cu, 'cuerno', 'nr-cuerno', S.cuerno);
     return '<g transform="translate(' + f(tx) + ' ' + f(ty) + ') scale(' + s.toFixed(5) + ')">' +
-      pata(1) +
-      en(S.cola, 'nr-cola', im(co.r, 'cola_' + co.v, co.P['cola_' + co.v], 0, 0)) +
-      en([tb, tbY], 'nr-torso', '<g transform="translate(' + f(-tb) + ' ' + f(-tbY) + ')">' + im(cls, 'torso', ch.torso, 0, 0, ft) + tubos + '</g>') +
+      pata(1) + pieza(co, 'cola', 'nr-cola', S.cola) +
+      en([tb, tbY], 'nr-torso', '<g transform="translate(' + f(-tb) + ' ' + f(-tbY) + ')">' + im(cls, 'torso', T, 0, 0, ft) + tubos + '</g>') +
       pata(0) +
       en(S.cuello, 'nr-cabeza', '<g transform="translate(' + f(-S.cuello[0]) + ' ' + f(-S.cuello[1]) + ')">' + cab + '</g>') +
       '</g>';
