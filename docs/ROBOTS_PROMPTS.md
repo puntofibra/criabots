@@ -358,3 +358,38 @@ Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSP
 
 Raza SOMBRA: placas negras y gris muy oscuro con brillo morado, bordes afilados como escamas, líneas de luz morada y magenta (#b14bff y #ff4fd8). Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
 ```
+
+---
+
+## KIT APROBADO (8-12-2026): `img/robots/plantilla_kit.png`
+Dinosaurio/rinoceronte robusto. El despiece de la derecha NO es copia exacta del montado, pero sus piezas encajan entre sí: Claude monta el robot a partir del DESPIECE. Adjuntar SIEMPRE este kit en los prompts de raza.
+
+### Prompt de raza — KIT versión 1 (ejemplo PLASMA; para otra raza cambiar piel, colores y piezas)
+```
+Te adjunto el KIT del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que el kit adjunto: a la izquierda el robot montado y a la derecha el despiece, con las MISMAS piezas, en la MISMA posición, con la MISMA forma, el MISMO tamaño y la MISMA orientación (perfil mirando a la derecha). No cambies la silueta del cuerpo, la cabeza, el torso, las patas ni el párpado, ni la forma ni el tamaño de los collares y placas de anclaje: solo cambia la piel, los colores y el diseño de las piezas genéticas.
+
+Raza PLASMA: placas blancas con zonas de roca volcánica oscura agrietada por la que asoma lava naranja y roja brillante, líneas de luz rojo-naranja (#ff4d2e y #ffb02e), metal ennegrecido por el calor; los tres tubos del lomo de metal ennegrecido, con la boca vacía (sin fuego).
+
+Piezas genéticas de esta versión (cada una con el mismo collar o aro de anclaje que en el kit, ocupando el mismo sitio):
+- OJO "Brasa": lente redonda de cristal naranja incandescente con pupila de brasa.
+- BOCA "Mordida Ígnea": mandíbula metálica con dientes al rojo vivo.
+- CUERNO "Magma": cuerno grueso de roca con grietas de lava.
+- ANTENAS "Llama": dos antenas finas con una llamita en la punta.
+- COLA "Cometa": cola segmentada que termina en una bola de fuego.
+
+Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números, sin etiquetas.
+```
+
+### Prompt de raza — piezas versión 2
+```
+Te adjunto el KIT del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con EXACTAMENTE la misma composición que el kit adjunto (robot montado a la izquierda y despiece a la derecha, mismas piezas, mismas posiciones, misma forma, mismo tamaño y misma orientación, perfil mirando a la derecha), pintado con la piel de la raza PLASMA: placas blancas con roca volcánica oscura agrietada y lava naranja y roja, líneas de luz rojo-naranja (#ff4d2e y #ffb02e), metal ennegrecido; tubos del lomo con la boca vacía.
+
+No cambies la silueta del cuerpo, la cabeza, el torso, las patas ni el párpado, ni la forma ni el tamaño de los collares y placas de anclaje. Cambia SOLO el diseño de estas piezas genéticas (versión 2), cada una con el mismo collar o aro de anclaje y en el mismo sitio:
+- OJO "Ascua": lente roja con anillos concéntricos como un horno.
+- BOCA "Escupefuego": mandíbula con una boquilla tipo lanzallamas.
+- CUERNO "Pico Brasa": pico afilado de metal al rojo.
+- ANTENAS "Mecha": dos mechas cortas con chispas en la punta.
+- COLA "Látigo Ascua": cable fino y largo con una chispa en la punta.
+
+Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números, sin etiquetas.
+```
