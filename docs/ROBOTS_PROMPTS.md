@@ -393,3 +393,35 @@ No cambies la silueta del cuerpo, la cabeza, el torso, las patas ni el párpado,
 
 Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números, sin etiquetas.
 ```
+
+---
+
+## PROMPT 0 v3 (8-12-2026) — kit robusto con despiece "recortado" del montado
+El kit v2 montado por piezas no gustó (poco robusto, piezas que no casan). Se adjunta como referencia de estilo un robot antiguo (img/piezas/pura_cromo.webp / pura_plasma.webp en PNG).
+
+```
+Te adjunto una imagen de REFERENCIA DE ESTILO: un robot-criatura de mi juego. Quiero ese mismo nivel de detalle y robustez (placas de blindaje gruesas, remaches, juntas mecánicas, volumen y peso), pero en una versión NEUTRA para usarla de plantilla.
+
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo, canal alfa), formato horizontal 1536x1024, que sea una HOJA DE MONTAJE de un robot-criatura para videojuego, todo a la MISMA ESCALA y en vista de PERFIL PURO (lateral exacto, sin perspectiva), mirando hacia la DERECHA.
+
+EL ROBOT: una bestia robot cuadrúpeda tipo dinosaurio acorazado (como un anquilosaurio o un triceratops pequeño), MUY ROBUSTA: cuerpo grande, bajo, ancho y pesado, cubierto de placas de blindaje gruesas; cabeza GRANDE y maciza unida al cuerpo con un cuello corto y grueso; 4 patas cortas, gruesas y fuertes, con pies anchos y garras metálicas, bien plantadas en el suelo. Carcasa en blanco y gris metálico neutro, juntas gris oscuro y finas líneas de luz blanco azulado (sin colores de raza). Estilo cartoon de videojuego de alta calidad con contorno negro definido.
+
+MITAD IZQUIERDA: el robot MONTADO, completo.
+
+MITAD DERECHA: el MISMO robot DESMONTADO, como si hubieras cogido el robot de la izquierda y lo hubieras separado por sus juntas. Las piezas deben ser EXACTAMENTE las del robot montado: mismo tamaño, mismo dibujo, mismas placas y detalles, misma orientación (sin girar ni redibujar). Si las vuelves a juntar, deben formar el robot de la izquierda sin que se note ninguna diferencia.
+
+Cómo se separa (MUY IMPORTANTE):
+- Cada pieza se dibuja COMPLETA, incluida la parte que en el montado queda tapada por otra pieza (por ejemplo, la parte de atrás de la cabeza que entra en el cuello, o la parte de arriba de cada pata que entra en el cuerpo). Así, al montarlas una encima de otra, no quedan huecos.
+- Piezas del cuerpo: CABEZA (con el hueco del ojo vacío y sin boca, cuerno ni antenas), TORSO con el cuello (sin cabeza, sin patas y sin cola, con tres tubos de escape fijos en el lomo con la boca vacía), PATA DELANTERA CERCANA, PATA TRASERA CERCANA, PATA DELANTERA LEJANA y PATA TRASERA LEJANA (las lejanas un poco más oscuras), y PÁRPADO (una tapa metálica con la forma del ojo).
+- Piezas intercambiables: OJO, BOCA, CUERNO, ANTENA DE ATRÁS, ANTENA DE DELANTE y COLA.
+
+Cómo encajan las piezas intercambiables (para poder cambiarlas entre robots):
+1. OJO: lente redonda grande con un aro metálico grueso que tapa por completo el hueco del ojo de la cabeza.
+2. BOCA: un módulo de mandíbula grande y macizo que forma toda la parte de abajo y delantera del morro, siguiendo la forma de la cabeza: al montarlo, cabeza y boca parecen una sola pieza robusta, no un parche pegado.
+3. CUERNO: nace de un collar redondo que se asienta en lo alto de la frente.
+4. ANTENAS: cada una nace de un collar redondo pequeño arriba y detrás de la cabeza.
+5. COLA: gruesa, nace de un collar redondo en la parte trasera del torso, a media altura, y se extiende hacia atrás (hacia la izquierda).
+6. En el robot montado no se ve ningún hueco, placa vacía ni pieza flotando: todo encaja y se ve sólido.
+
+Las piezas del despiece van bien separadas entre sí, sin tocarse, ordenadas en filas. Fondo completamente transparente. Sin brillos, resplandor, halos ni sombras fuera del contorno, sin sombra en el suelo, sin texto, sin números, sin etiquetas y sin flechas ni líneas de guía.
+```
