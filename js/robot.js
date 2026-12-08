@@ -235,7 +235,7 @@ var ROBOT = (function () {
      Guía y prompts: docs/ROBOTS_PROMPTS.md. Coordenadas en px de las láminas originales. */
   var NR = {"plasma":{"chasis":{"torso":[260,230,352,317],"cabeza":[513.9,159.3,269,251],"patas":[["pata2",419,493,-72.3,-40,163,209,1],["pata4",574,492,-69.3,-40,160,209,1],["pata1",381,503,-81.5,-40,165,208,0],["pata3",536,502,-74.3,-40,159,209,0]],"S":{"ojo":[636.2,290.4],"boca":[722.8,355.9],"cuerno":[702.4,207.7],"ant":[[590.4,201.7],[634.2,191.6]],"cola":[285.8,426.9],"cuello":[573.1,355.1],"tubos":[[383,270,-6],[447,258,-3],[522,261,0]]},"parpado":[146.0,137.7],"suelo":667,"x0":260,"x1":782.9},"piezas":{"ojo_1":[-73.0,-73.0,146.0,146.0],"boca_1":[-94.0,-51.0,188,102],"cuerno_1":[-68.6,-147.9,130,172],"cola_1":[-222,-81.2,245,165],"ant1_1":[-40.7,-169.2,101,199],"ant2_1":[-35.1,-132.6,81,156],"ojo_2":[-73.5,-74.5,147.0,149.1],"boca_2":[-97.0,-50.0,194,100],"cuerno_2":[-70.1,-147.1,130,171],"cola_2":[-251,-67.2,274,134],"ant1_2":[-40.9,-172.5,108,203],"ant2_2":[-34.1,-140.2,79,165]}}};
   var NRV = 2;   // versión de las imágenes (cache)
-  var NR_ON = true;
+  var NR_ON = false;   // apagado: el montaje con el kit no convenció
   function svgNuevo(genes, opts, cls, pp, id) {
     var D = NR[cls], ch = D.chasis, S = ch.S, f = function (v) { return (+v).toFixed(1); };
     var s = 190 / (ch.suelo - ch.cabeza[1] + 110), tx = 124 - (ch.x0 - 140 + ch.x1) / 2 * s, ty = 201 - ch.suelo * s;
