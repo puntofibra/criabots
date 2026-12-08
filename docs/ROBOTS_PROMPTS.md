@@ -1,0 +1,328 @@
+# CRIATURIX — Guía de robots modulares y prompts
+
+Guía fija para rehacer piezas o **añadir razas nuevas** en el futuro.
+Plantilla aprobada: `img/robots/plantilla.png` (1536×1024, sin fondo). **Adjuntarla SIEMPRE** en ChatGPT con cada prompt.
+
+## 1. Reglas del sistema (no cambiar)
+
+- **Un solo chasis** para todas las razas: misma silueta, postura (perfil mirando a la DERECHA) y huecos en el mismo sitio. Cada raza solo cambia piel y colores.
+- **Encajes estándar**:
+  - OJO: hueco redondo grande con aro metálico (en la cabeza, delante). La lente llena el hueco.
+  - BOCA: ranura horizontal con esquinas redondeadas bajo el ojo. La placa llena la ranura.
+  - CUERNO: conector redondo de arriba-DELANTE de la cabeza (el más a la derecha de los tres).
+  - ANTENAS: los dos conectores redondos de arriba-DETRÁS de la cabeza.
+  - COLA: conector redondo en la trasera del torso, a media altura. La cola lleva su conector en el extremo DERECHO.
+  - LOMO: 3 tubos fijos en el torso. **No se dibujan efectos**: el juego pone ahí llamas, rayos, raíces, humo, haz y niebla (fxEspalda).
+- **Dos versiones por pieza** (v1 / v2), con los nombres de las cartas de `js/datos.js`.
+- Todas las piezas de todas las razas encajan en todos los cuerpos (mezclas genéticas).
+- Siempre: PNG transparente, sin brillos/halos/sombras fuera del contorno, sin texto. Las imágenes de Manu llegan ya sin fondo: **no recortar ni retocar**, subir tal cual.
+
+## 2. Animación (por eso el cuerpo va desmontado)
+
+Capas, de atrás a delante: patas lejanas → cola → antenas → torso (+tubos con fx) → patas cercanas → cabeza → ojo → párpado → boca → cuerno.
+
+| Pieza | Animación | Pivote |
+|---|---|---|
+| Torso | respiración (sube/baja 1–2 %) | base |
+| Cabeza | cabeceo suave, inclinación al atacar | articulación del cuello |
+| Ojo | pupila mira al objetivo (desplaz. leve) | centro del hueco |
+| Párpado | parpadeo cada 2–5 s aleatorio, doble a veces | cae desde arriba sobre el hueco redondo |
+| Boca | se abre/vibra al atacar | borde izquierdo de la ranura |
+| Antenas | muelle (rotación amortiguada) | su conector |
+| Cola | balanceo continuo, latigazo al atacar | su conector (extremo derecho) |
+| Patas | paso en idle, carrera al embestir, recoil al recibir daño | rótula de arriba |
+| Cuerno | fijo; golpe hacia delante al atacar | conector |
+
+## 3. Orden de trabajo para una raza
+
+1. Prompt **A** (cuerpo desnudo + v1 montada + v2 montada) → referencia de cómo queda.
+2. Prompt **B** (despiece de piezas genéticas: ojo, boca, cuerno, antenas, cola × 2 versiones).
+3. Prompt **C** (despiece del cuerpo para animar: cabeza, torso, 4 patas, párpado).
+
+Para una **raza nueva**: copiar los tres prompts de cualquier raza y cambiar nombre, piel, colores (#hex) y nombres/descripciones de las 10 piezas.
+
+---
+
+## PROMPT 0 — Chasis plantilla (YA HECHO, guardado en img/robots/plantilla.png)
+
+```
+Crea una imagen PNG con fondo TRANSPARENTE (sin fondo, canal alfa), formato horizontal 1536x1024, de un ROBOT-CRIATURA para un videojuego, que servirá de PLANTILLA de cuerpo para todas las razas.
+
+Estilo: dibujo cartoon de videojuego móvil de alta calidad con contorno negro definido, robot futurista y simpático pero con carácter, como un robot mascota: carcasa redondeada de placas blancas y gris claro brillante, juntas y articulaciones en gris oscuro, pequeñas líneas de luz neutra (blanco azulado) entre las placas.
+
+Postura y vista: vista de PERFIL completo mirando hacia la DERECHA, cuadrúpedo compacto (como un perrito o un pequeño dinosaurio robot), de pie y quieto, con las 4 patas cortas y robustas apoyadas en una línea horizontal; las patas del lado lejano un poco más oscuras para dar profundidad. Cabeza grande y redondeada unida al cuerpo, en la parte delantera derecha.
+
+MUY IMPORTANTE, huecos de encaje VACÍOS (sin piezas puestas), bien visibles y limpios:
+1. OJO: un hueco redondo grande en la parte delantera de la cabeza, con un aro metálico grueso alrededor; por dentro, vacío y oscuro.
+2. BOCA: una ranura horizontal rectangular con esquinas redondeadas en el morro, justo debajo del ojo, con marco metálico; por dentro, vacía y oscura.
+3. CUERNO: un conector circular plano encima de la frente (arriba y delante de la cabeza).
+4. ANTENAS: dos conectores circulares pequeños arriba y detrás de la cabeza.
+5. COLA: un conector circular en la parte trasera del cuerpo, a media altura.
+6. LOMO: tres tubos de escape metálicos cortos fijos en el lomo, alineados de la cabeza hacia atrás, apuntando hacia arriba y un poco hacia atrás, con la boca del tubo abierta y vacía (sin fuego ni humo).
+
+El robot centrado, ocupando unos dos tercios del ancho de la imagen, con margen alrededor. Fondo completamente transparente. Sin brillos, resplandor, halos ni sombras fuera del contorno, sin sombra en el suelo, sin texto, sin números, sin logotipos.
+```
+
+---
+
+## PLASMA
+
+Piel: placas blancas con roca volcánica oscura agrietada y lava naranja/roja, luz #ff4d2e / #ffb02e, tubos de metal ennegrecido.
+v1: ojo Brasa · boca Mordida Ígnea · cuerno Magma · antenas Llama · cola Cometa
+v2: ojo Ascua · boca Escupefuego · cuerno Pico Brasa · antenas Mecha · cola Látigo Ascua
+
+**A**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con TRES figuras en fila, separadas y del mismo tamaño, todas con EXACTAMENTE el mismo cuerpo, silueta, postura (perfil mirando a la derecha) y posición de los huecos de encaje que la plantilla, en el mismo estilo cartoon con contorno negro.
+
+Raza PLASMA: placas de la carcasa blancas con zonas de roca volcánica oscura agrietada por la que asoma lava naranja y roja brillante, líneas de luz rojo-naranja (#ff4d2e y #ffb02e), los tres tubos del lomo de metal ennegrecido por el calor (sin fuego, la boca vacía).
+
+Figura 1 (izquierda): el CUERPO DESNUDO de la raza, con todos los huecos de encaje vacíos (ojo, boca, cuerno, antenas y cola), igual que la plantilla pero con los colores de PLASMA.
+Figura 2 (centro): VERSIÓN 1 montada: ojo "Brasa" (lente redonda de cristal naranja incandescente con pupila de brasa), boca "Mordida Ígnea" (mandíbula metálica con dientes al rojo vivo), cuerno "Magma" (cuerno grueso de roca con grietas de lava), antenas "Llama" (dos antenas finas con una llamita en la punta), cola "Cometa" (cola segmentada que termina en una bola de fuego).
+Figura 3 (derecha): VERSIÓN 2 montada: ojo "Ascua" (lente roja con anillos concéntricos como un horno), boca "Escupefuego" (boquilla tipo lanzallamas), cuerno "Pico Brasa" (pico afilado de metal al rojo), antenas "Mecha" (dos mechas cortas con chispas), cola "Látigo Ascua" (cable fino y largo con una chispa en la punta).
+
+Cada pieza debe encajar exactamente en su hueco: el ojo llena el hueco redondo, la boca llena la ranura, el cuerno sale del conector de arriba-delante de la cabeza, las antenas de los dos conectores de arriba-detrás y la cola del conector trasero. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin logotipos.
+```
+
+**B**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE con las piezas sueltas de la raza PLASMA, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que tendrían montadas en el cuerpo de la plantilla, todas vistas de perfil y orientadas como irían puestas (mirando a la derecha).
+
+Dos filas, bien separadas, una pieza por hueco, sin que se toquen:
+FILA DE ARRIBA (versión 1), de izquierda a derecha: ojo "Brasa" (lente redonda de cristal naranja incandescente con su aro, del tamaño exacto del hueco del ojo), boca "Mordida Ígnea" (mandíbula metálica con dientes al rojo, del tamaño exacto de la ranura de la boca), cuerno "Magma" (cuerno de roca con grietas de lava, con un conector circular en su base abajo), antenas "Llama" (las dos antenas juntas, cada una con su conector circular abajo), cola "Cometa" (cola segmentada con bola de fuego, con el conector circular en su extremo derecho, que es el que se une al cuerpo).
+FILA DE ABAJO (versión 2), en el mismo orden y con los mismos conectores: ojo "Ascua", boca "Escupefuego", cuerno "Pico Brasa", antenas "Mecha", cola "Látigo Ascua".
+
+Colores de la raza: rojo-naranja (#ff4d2e, #ffb02e), lava y metal ennegrecido. Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+**C**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE DEL CUERPO de la raza PLASMA para animarlo en un videojuego, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que la plantilla, todo de perfil mirando a la derecha, con las piezas bien separadas sin tocarse:
+
+1. CABEZA sola: con el hueco redondo del ojo y la ranura de la boca vacíos y los tres conectores de arriba vacíos; el cuello termina abajo a la izquierda en una articulación redonda.
+2. TORSO solo, sin cabeza y sin patas: con los tres tubos del lomo (boca vacía, sin fuego), el conector de la cola atrás, una articulación redonda delante donde se une el cuello y cuatro rótulas redondas abajo donde se unen las patas.
+3. Las CUATRO PATAS sueltas, rectas y verticales: delantera cercana, trasera cercana, delantera lejana y trasera lejana (las dos lejanas un poco más oscuras), cada una con una articulación redonda arriba para girar.
+4. PÁRPADO: una tapa metálica en forma de círculo completo, exactamente del tamaño del hueco del ojo, con el color y la textura de la carcasa de la raza, para tapar el ojo al parpadear.
+
+Raza PLASMA: placas blancas con roca volcánica oscura agrietada y lava naranja y roja, líneas de luz rojo-naranja (#ff4d2e y #ffb02e), metal ennegrecido. Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+---
+
+## VOLTIO
+
+Piel: placas blancas y amarillas con franjas de advertencia, bobinas de cobre en las juntas, luz #ffe03a / #fff6a8, tubos con bobinas.
+v1: ojo Rayo · boca Chispazo · cuerno Pararrayos · antenas Bobina · cola Cable Cargado
+v2: ojo Chispa · boca Pitido Sónico · cuerno Lanza Voltio · antenas Tesla · cola Relámpago
+
+**A**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con TRES figuras en fila, separadas y del mismo tamaño, todas con EXACTAMENTE el mismo cuerpo, silueta, postura (perfil mirando a la derecha) y posición de los huecos de encaje que la plantilla, en el mismo estilo cartoon con contorno negro.
+
+Raza VOLTIO: placas de la carcasa blancas y amarillas con franjas de advertencia, bobinas de cobre visibles en las juntas, líneas de luz amarilla eléctrica (#ffe03a y #fff6a8), los tres tubos del lomo con bobinas enrolladas (sin rayos, la boca vacía).
+
+Figura 1 (izquierda): el CUERPO DESNUDO de la raza, con todos los huecos vacíos (ojo, boca, cuerno, antenas y cola), igual que la plantilla pero con los colores de VOLTIO.
+Figura 2 (centro): VERSIÓN 1 montada: ojo "Rayo" (lente redonda amarilla con un rayo dibujado en la pupila), boca "Chispazo" (mandíbula con dos electrodos que echan una chispita), cuerno "Pararrayos" (varilla metálica con bolita de cobre arriba), antenas "Bobina" (dos antenas en espiral de cobre), cola "Cable Cargado" (cable grueso con un enchufe en la punta).
+Figura 3 (derecha): VERSIÓN 2 montada: ojo "Chispa" (lente blanca con destellos amarillos), boca "Pitido Sónico" (rejilla de altavoz redonda), cuerno "Lanza Voltio" (cuerno en forma de rayo en zigzag), antenas "Tesla" (dos antenas con bolas metálicas tipo bobina Tesla), cola "Relámpago" (cola rígida en zigzag como un rayo).
+
+Cada pieza debe encajar exactamente en su hueco: el ojo llena el hueco redondo, la boca llena la ranura, el cuerno sale del conector de arriba-delante de la cabeza, las antenas de los dos conectores de arriba-detrás y la cola del conector trasero. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin logotipos.
+```
+
+**B**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE con las piezas sueltas de la raza VOLTIO, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que tendrían montadas en el cuerpo de la plantilla, vistas de perfil y orientadas como irían puestas (mirando a la derecha).
+
+Dos filas, bien separadas, una pieza por hueco, sin que se toquen:
+FILA DE ARRIBA (versión 1), de izquierda a derecha: ojo "Rayo" (lente redonda con su aro, del tamaño exacto del hueco del ojo), boca "Chispazo" (del tamaño exacto de la ranura de la boca), cuerno "Pararrayos" (con conector circular en la base abajo), antenas "Bobina" (las dos juntas, cada una con su conector circular abajo), cola "Cable Cargado" (con el conector circular en su extremo derecho, que se une al cuerpo).
+FILA DE ABAJO (versión 2), en el mismo orden y con los mismos conectores: ojo "Chispa", boca "Pitido Sónico", cuerno "Lanza Voltio", antenas "Tesla", cola "Relámpago".
+
+Colores de la raza: amarillo eléctrico (#ffe03a, #fff6a8), cobre y blanco. Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+**C**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE DEL CUERPO de la raza VOLTIO para animarlo en un videojuego, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que la plantilla, todo de perfil mirando a la derecha, con las piezas bien separadas sin tocarse:
+
+1. CABEZA sola: con el hueco redondo del ojo y la ranura de la boca vacíos y los tres conectores de arriba vacíos; el cuello termina abajo a la izquierda en una articulación redonda.
+2. TORSO solo, sin cabeza y sin patas: con los tres tubos del lomo (boca vacía, sin rayos), el conector de la cola atrás, una articulación redonda delante donde se une el cuello y cuatro rótulas redondas abajo donde se unen las patas.
+3. Las CUATRO PATAS sueltas, rectas y verticales: delantera cercana, trasera cercana, delantera lejana y trasera lejana (las dos lejanas un poco más oscuras), cada una con una articulación redonda arriba para girar.
+4. PÁRPADO: una tapa metálica en forma de círculo completo, exactamente del tamaño del hueco del ojo, con el color y la textura de la carcasa de la raza, para tapar el ojo al parpadear.
+
+Raza VOLTIO: placas blancas y amarillas con franjas de advertencia, bobinas de cobre, líneas de luz amarilla eléctrica (#ffe03a y #fff6a8). Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+---
+
+## BIO
+
+Piel: placas blancas con corteza y musgo, hojas y brotes entre juntas, luz #19ff6a / #b6ff3a, tubos con enredaderas.
+v1: ojo Brote · boca Mordisco Savia · cuerno Espina Rosal · antenas Hoja · cola Raíz
+v2: ojo Clorofila · boca Brote Bucal · cuerno Bellota Blindada · antenas Musgo · cola Liana
+
+**A**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con TRES figuras en fila, separadas y del mismo tamaño, todas con EXACTAMENTE el mismo cuerpo, silueta, postura (perfil mirando a la derecha) y posición de los huecos de encaje que la plantilla, en el mismo estilo cartoon con contorno negro.
+
+Raza BIO: placas de la carcasa blancas con zonas de corteza y musgo, pequeñas hojas y brotes saliendo entre las juntas, líneas de luz verde (#19ff6a y #b6ff3a), los tres tubos del lomo de metal con enredaderas alrededor (sin raíces saliendo, la boca vacía).
+
+Figura 1 (izquierda): el CUERPO DESNUDO de la raza, con todos los huecos vacíos (ojo, boca, cuerno, antenas y cola), igual que la plantilla pero con los colores de BIO.
+Figura 2 (centro): VERSIÓN 1 montada: ojo "Brote" (lente redonda verde con pupila en forma de semilla), boca "Mordisco Savia" (mandíbula de madera y metal con gotitas de savia), cuerno "Espina Rosal" (cuerno curvo con espinas), antenas "Hoja" (dos antenas que terminan en hojas), cola "Raíz" (cola de raíz trenzada).
+Figura 3 (derecha): VERSIÓN 2 montada: ojo "Clorofila" (lente verde lima con vetas de hoja), boca "Brote Bucal" (boca con un pequeño brote que sale), cuerno "Bellota Blindada" (cuerno con forma de bellota metálica), antenas "Musgo" (dos antenas cortas cubiertas de musgo), cola "Liana" (liana larga y flexible con una hoja en la punta).
+
+Cada pieza debe encajar exactamente en su hueco: el ojo llena el hueco redondo, la boca llena la ranura, el cuerno sale del conector de arriba-delante de la cabeza, las antenas de los dos conectores de arriba-detrás y la cola del conector trasero. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin logotipos.
+```
+
+**B**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE con las piezas sueltas de la raza BIO, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que tendrían montadas en el cuerpo de la plantilla, vistas de perfil y orientadas como irían puestas (mirando a la derecha).
+
+Dos filas, bien separadas, una pieza por hueco, sin que se toquen:
+FILA DE ARRIBA (versión 1), de izquierda a derecha: ojo "Brote" (lente redonda con su aro, del tamaño exacto del hueco del ojo), boca "Mordisco Savia" (del tamaño exacto de la ranura de la boca), cuerno "Espina Rosal" (con conector circular en la base abajo), antenas "Hoja" (las dos juntas, cada una con su conector circular abajo), cola "Raíz" (con el conector circular en su extremo derecho, que se une al cuerpo).
+FILA DE ABAJO (versión 2), en el mismo orden y con los mismos conectores: ojo "Clorofila", boca "Brote Bucal", cuerno "Bellota Blindada", antenas "Musgo", cola "Liana".
+
+Colores de la raza: verde (#19ff6a, #b6ff3a), madera, musgo y blanco. Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+**C**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE DEL CUERPO de la raza BIO para animarlo en un videojuego, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que la plantilla, todo de perfil mirando a la derecha, con las piezas bien separadas sin tocarse:
+
+1. CABEZA sola: con el hueco redondo del ojo y la ranura de la boca vacíos y los tres conectores de arriba vacíos; el cuello termina abajo a la izquierda en una articulación redonda.
+2. TORSO solo, sin cabeza y sin patas: con los tres tubos del lomo (boca vacía, sin raíces), el conector de la cola atrás, una articulación redonda delante donde se une el cuello y cuatro rótulas redondas abajo donde se unen las patas.
+3. Las CUATRO PATAS sueltas, rectas y verticales: delantera cercana, trasera cercana, delantera lejana y trasera lejana (las dos lejanas un poco más oscuras), cada una con una articulación redonda arriba para girar.
+4. PÁRPADO: una tapa metálica en forma de círculo completo, exactamente del tamaño del hueco del ojo, con el color y la textura de la carcasa de la raza, para tapar el ojo al parpadear.
+
+Raza BIO: placas blancas con corteza y musgo, hojas y brotes entre las juntas, líneas de luz verde (#19ff6a y #b6ff3a). Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+---
+
+## CROMO
+
+Piel: acero cromado plata y azul acero, remaches y blindaje atornillado, luz #9fc2e0 / #eef6ff, tubos de acero pulido.
+v1: ojo Remache · boca Mandíbula Hierro · cuerno Taladro · antenas Perno · cola Muelle
+v2: ojo Acero · boca Triturador · cuerno Ariete · antenas Radar · cola Maza
+
+**A**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con TRES figuras en fila, separadas y del mismo tamaño, todas con EXACTAMENTE el mismo cuerpo, silueta, postura (perfil mirando a la derecha) y posición de los huecos de encaje que la plantilla, en el mismo estilo cartoon con contorno negro.
+
+Raza CROMO: carcasa de acero cromado pulido gris plata y azul acero, con remaches grandes y placas de blindaje atornilladas, líneas de luz azul hielo (#9fc2e0 y #eef6ff), los tres tubos del lomo de acero pulido (sin humo, la boca vacía).
+
+Figura 1 (izquierda): el CUERPO DESNUDO de la raza, con todos los huecos vacíos (ojo, boca, cuerno, antenas y cola), igual que la plantilla pero con los colores de CROMO.
+Figura 2 (centro): VERSIÓN 1 montada: ojo "Remache" (lente redonda azul con un aro lleno de remaches), boca "Mandíbula Hierro" (mandíbula blindada cuadrada), cuerno "Taladro" (broca de taladro en espiral), antenas "Perno" (dos antenas cortas tipo tornillo), cola "Muelle" (cola en forma de muelle metálico).
+Figura 3 (derecha): VERSIÓN 2 montada: ojo "Acero" (lente gris con mira telescópica), boca "Triturador" (boca con rodillos dentados), cuerno "Ariete" (cuerno ancho y plano como un ariete), antenas "Radar" (dos antenas con platos de radar pequeños), cola "Maza" (cola que termina en una bola de pinchos metálica).
+
+Cada pieza debe encajar exactamente en su hueco: el ojo llena el hueco redondo, la boca llena la ranura, el cuerno sale del conector de arriba-delante de la cabeza, las antenas de los dos conectores de arriba-detrás y la cola del conector trasero. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin logotipos.
+```
+
+**B**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE con las piezas sueltas de la raza CROMO, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que tendrían montadas en el cuerpo de la plantilla, vistas de perfil y orientadas como irían puestas (mirando a la derecha).
+
+Dos filas, bien separadas, una pieza por hueco, sin que se toquen:
+FILA DE ARRIBA (versión 1), de izquierda a derecha: ojo "Remache" (lente redonda con su aro, del tamaño exacto del hueco del ojo), boca "Mandíbula Hierro" (del tamaño exacto de la ranura de la boca), cuerno "Taladro" (con conector circular en la base abajo), antenas "Perno" (las dos juntas, cada una con su conector circular abajo), cola "Muelle" (con el conector circular en su extremo derecho, que se une al cuerpo).
+FILA DE ABAJO (versión 2), en el mismo orden y con los mismos conectores: ojo "Acero", boca "Triturador", cuerno "Ariete", antenas "Radar", cola "Maza".
+
+Colores de la raza: acero cromado plata y azul (#9fc2e0, #eef6ff). Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+**C**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE DEL CUERPO de la raza CROMO para animarlo en un videojuego, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que la plantilla, todo de perfil mirando a la derecha, con las piezas bien separadas sin tocarse:
+
+1. CABEZA sola: con el hueco redondo del ojo y la ranura de la boca vacíos y los tres conectores de arriba vacíos; el cuello termina abajo a la izquierda en una articulación redonda.
+2. TORSO solo, sin cabeza y sin patas: con los tres tubos del lomo (boca vacía, sin humo), el conector de la cola atrás, una articulación redonda delante donde se une el cuello y cuatro rótulas redondas abajo donde se unen las patas.
+3. Las CUATRO PATAS sueltas, rectas y verticales: delantera cercana, trasera cercana, delantera lejana y trasera lejana (las dos lejanas un poco más oscuras), cada una con una articulación redonda arriba para girar.
+4. PÁRPADO: una tapa metálica en forma de círculo completo, exactamente del tamaño del hueco del ojo, con el color y la textura de la carcasa de la raza, para tapar el ojo al parpadear.
+
+Raza CROMO: acero cromado pulido plata y azul acero, remaches grandes y blindaje atornillado, líneas de luz azul hielo (#9fc2e0 y #eef6ff). Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+---
+
+## CUÁNTICO
+
+Piel: placas blancas con paneles de cristal cian translúcido y circuitos, cristales prismáticos, luz #00e5ff / #8af9ff, tubos con anillos de cristal.
+v1: ojo Prisma · boca Rayo Qubit · cuerno Fractal · antenas Cristal · cola Bucle
+v2: ojo Qubit · boca Eco Cuántico · cuerno Punta Prisma · antenas Onda · cola Hélice
+
+**A**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con TRES figuras en fila, separadas y del mismo tamaño, todas con EXACTAMENTE el mismo cuerpo, silueta, postura (perfil mirando a la derecha) y posición de los huecos de encaje que la plantilla, en el mismo estilo cartoon con contorno negro.
+
+Raza CUÁNTICO: placas de la carcasa blancas con paneles de cristal translúcido cian que dejan ver circuitos luminosos dentro, pequeños cristales prismáticos incrustados, líneas de luz cian (#00e5ff y #8af9ff), los tres tubos del lomo con anillos de cristal (sin haz de luz, la boca vacía).
+
+Figura 1 (izquierda): el CUERPO DESNUDO de la raza, con todos los huecos vacíos (ojo, boca, cuerno, antenas y cola), igual que la plantilla pero con los colores de CUÁNTICO.
+Figura 2 (centro): VERSIÓN 1 montada: ojo "Prisma" (lente redonda de cristal cian tallada como un prisma), boca "Rayo Qubit" (boquilla con un pequeño núcleo de energía), cuerno "Fractal" (cuerno de cristales que se ramifican), antenas "Cristal" (dos antenas que terminan en cristales flotantes), cola "Bucle" (cola enrollada en forma de símbolo de infinito).
+Figura 3 (derecha): VERSIÓN 2 montada: ojo "Qubit" (lente con un átomo de órbitas dentro), boca "Eco Cuántico" (boca con ondas concéntricas), cuerno "Punta Prisma" (cuerno de un solo cristal largo y afilado), antenas "Onda" (dos antenas onduladas), cola "Hélice" (cola que termina en una hélice de cristal).
+
+Cada pieza debe encajar exactamente en su hueco: el ojo llena el hueco redondo, la boca llena la ranura, el cuerno sale del conector de arriba-delante de la cabeza, las antenas de los dos conectores de arriba-detrás y la cola del conector trasero. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin logotipos.
+```
+
+**B**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE con las piezas sueltas de la raza CUÁNTICO, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que tendrían montadas en el cuerpo de la plantilla, vistas de perfil y orientadas como irían puestas (mirando a la derecha).
+
+Dos filas, bien separadas, una pieza por hueco, sin que se toquen:
+FILA DE ARRIBA (versión 1), de izquierda a derecha: ojo "Prisma" (lente redonda con su aro, del tamaño exacto del hueco del ojo), boca "Rayo Qubit" (del tamaño exacto de la ranura de la boca), cuerno "Fractal" (con conector circular en la base abajo), antenas "Cristal" (las dos juntas, cada una con su conector circular abajo), cola "Bucle" (con el conector circular en su extremo derecho, que se une al cuerpo).
+FILA DE ABAJO (versión 2), en el mismo orden y con los mismos conectores: ojo "Qubit", boca "Eco Cuántico", cuerno "Punta Prisma", antenas "Onda", cola "Hélice".
+
+Colores de la raza: cian (#00e5ff, #8af9ff), cristal translúcido y blanco. Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+**C**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE DEL CUERPO de la raza CUÁNTICO para animarlo en un videojuego, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que la plantilla, todo de perfil mirando a la derecha, con las piezas bien separadas sin tocarse:
+
+1. CABEZA sola: con el hueco redondo del ojo y la ranura de la boca vacíos y los tres conectores de arriba vacíos; el cuello termina abajo a la izquierda en una articulación redonda.
+2. TORSO solo, sin cabeza y sin patas: con los tres tubos del lomo (boca vacía, sin haz de luz), el conector de la cola atrás, una articulación redonda delante donde se une el cuello y cuatro rótulas redondas abajo donde se unen las patas.
+3. Las CUATRO PATAS sueltas, rectas y verticales: delantera cercana, trasera cercana, delantera lejana y trasera lejana (las dos lejanas un poco más oscuras), cada una con una articulación redonda arriba para girar.
+4. PÁRPADO: una tapa metálica en forma de círculo completo, exactamente del tamaño del hueco del ojo, con el color y la textura de la carcasa de la raza, para tapar el ojo al parpadear.
+
+Raza CUÁNTICO: placas blancas con paneles de cristal translúcido cian y circuitos luminosos, cristales prismáticos, líneas de luz cian (#00e5ff y #8af9ff). Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+---
+
+## SOMBRA
+
+Piel: placas negras y gris muy oscuro con brillo morado, bordes afilados como escamas, luz #b14bff / #ff4fd8, tubos oscuros con bordes en pico.
+v1: ojo Eclipse · boca Susurro Umbra · cuerno Asta Venenosa · antenas Asta · cola Aguijón
+v2: ojo Umbra · boca Colmillo Nocturno · cuerno Eclipse · antenas Niebla · cola Espectro
+
+**A**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con TRES figuras en fila, separadas y del mismo tamaño, todas con EXACTAMENTE el mismo cuerpo, silueta, postura (perfil mirando a la derecha) y posición de los huecos de encaje que la plantilla, en el mismo estilo cartoon con contorno negro.
+
+Raza SOMBRA: carcasa de placas negras y gris muy oscuro con brillo morado, bordes afilados como escamas, líneas de luz morada y magenta (#b14bff y #ff4fd8), los tres tubos del lomo oscuros con bordes en pico (sin humo, la boca vacía).
+
+Figura 1 (izquierda): el CUERPO DESNUDO de la raza, con todos los huecos vacíos (ojo, boca, cuerno, antenas y cola), igual que la plantilla pero con los colores de SOMBRA.
+Figura 2 (centro): VERSIÓN 1 montada: ojo "Eclipse" (lente redonda negra con un anillo de luz magenta como un eclipse), boca "Susurro Umbra" (boca estrecha con rejilla de la que sale un hilo de niebla morada), cuerno "Asta Venenosa" (cuerno curvo con gotas moradas en la punta), antenas "Asta" (dos antenas finas y curvas como cuernos pequeños), cola "Aguijón" (cola segmentada con aguijón).
+Figura 3 (derecha): VERSIÓN 2 montada: ojo "Umbra" (lente morada con pupila rasgada), boca "Colmillo Nocturno" (mandíbula con dos colmillos largos), cuerno "Eclipse" (cuerno con una media luna en la punta), antenas "Niebla" (dos antenas que se deshacen en niebla morada en la punta), cola "Espectro" (cola fantasmal que se difumina en niebla).
+
+Cada pieza debe encajar exactamente en su hueco: el ojo llena el hueco redondo, la boca llena la ranura, el cuerno sale del conector de arriba-delante de la cabeza, las antenas de los dos conectores de arriba-detrás y la cola del conector trasero. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin logotipos.
+```
+
+**B**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE con las piezas sueltas de la raza SOMBRA, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que tendrían montadas en el cuerpo de la plantilla, vistas de perfil y orientadas como irían puestas (mirando a la derecha).
+
+Dos filas, bien separadas, una pieza por hueco, sin que se toquen:
+FILA DE ARRIBA (versión 1), de izquierda a derecha: ojo "Eclipse" (lente redonda con su aro, del tamaño exacto del hueco del ojo), boca "Susurro Umbra" (del tamaño exacto de la ranura de la boca), cuerno "Asta Venenosa" (con conector circular en la base abajo), antenas "Asta" (las dos juntas, cada una con su conector circular abajo), cola "Aguijón" (con el conector circular en su extremo derecho, que se une al cuerpo).
+FILA DE ABAJO (versión 2), en el mismo orden y con los mismos conectores: ojo "Umbra", boca "Colmillo Nocturno", cuerno "Eclipse", antenas "Niebla", cola "Espectro".
+
+Colores de la raza: negro y morado con luz magenta (#b14bff, #ff4fd8). Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
+
+**C**
+```
+Te adjunto la PLANTILLA del robot-criatura. Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024: una LÁMINA DE DESPIECE DEL CUERPO de la raza SOMBRA para animarlo en un videojuego, en el mismo estilo cartoon con contorno negro, a la MISMA ESCALA que la plantilla, todo de perfil mirando a la derecha, con las piezas bien separadas sin tocarse:
+
+1. CABEZA sola: con el hueco redondo del ojo y la ranura de la boca vacíos y los tres conectores de arriba vacíos; el cuello termina abajo a la izquierda en una articulación redonda.
+2. TORSO solo, sin cabeza y sin patas: con los tres tubos del lomo (boca vacía, sin humo), el conector de la cola atrás, una articulación redonda delante donde se une el cuello y cuatro rótulas redondas abajo donde se unen las patas.
+3. Las CUATRO PATAS sueltas, rectas y verticales: delantera cercana, trasera cercana, delantera lejana y trasera lejana (las dos lejanas un poco más oscuras), cada una con una articulación redonda arriba para girar.
+4. PÁRPADO: una tapa metálica en forma de círculo completo, exactamente del tamaño del hueco del ojo, con el color y la textura de la carcasa de la raza, para tapar el ojo al parpadear.
+
+Raza SOMBRA: placas negras y gris muy oscuro con brillo morado, bordes afilados como escamas, líneas de luz morada y magenta (#b14bff y #ff4fd8). Fondo completamente transparente, sin brillos ni halos fuera del contorno de cada pieza, sin sombras, sin texto, sin números, sin etiquetas.
+```
