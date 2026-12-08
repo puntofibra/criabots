@@ -427,3 +427,9 @@ Cómo encajan las piezas intercambiables (para poder cambiarlas entre robots):
 
 Las piezas del despiece van bien separadas entre sí, sin tocarse, ordenadas en filas. Fondo completamente transparente. Sin brillos, resplandor, halos ni sombras fuera del contorno, sin sombra en el suelo, sin texto, sin números, sin etiquetas y sin flechas ni líneas de guía.
 ```
+
+### Montaje oficial de la guía 0 (hecho por Manu en Photoshop)
+`img/robots/guia0_montaje_manu.png`. Posiciones (esquina superior izquierda de cada pieza de `img/robots/guia0_piezas/`, en px de ese montaje):
+pata3 (182,473) · pata4 (498,478) [patas lejanas, detrás] · cola (35,285) [la de Manu, volteada] · antena 2 (422,77) girada -15° · torso (136,275) · pata1 (96,505) · pata2 (356,485) [cercanas] · antena 1 (378,94) · cabeza (406,242) · ojo (485,322) · boca (420,409) · cuerno (561,136). El párpado no se ve: tapa el ojo al parpadear.
+Orden de capas: patas lejanas → cola → antenas → torso → patas cercanas → cabeza → ojo → párpado → boca → cuerno.
+Esta guía es además el CROMO versión 1 (Taladro, Radar, Maza), ya en el juego.

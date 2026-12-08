@@ -233,16 +233,16 @@ var ROBOT = (function () {
 
   /* =========== ROBOT MODULAR (chasis común + piezas que encajan; img/robots/<raza>/) ===========
      Guía y prompts: docs/ROBOTS_PROMPTS.md. Coordenadas en px de las láminas originales. */
-  var NR = {"plasma":{"chasis":{"torso":[260,230,352,317],"cabeza":[513.9,159.3,269,251],"patas":[["pata2",419,493,-72.3,-40,163,209,1],["pata4",574,492,-69.3,-40,160,209,1],["pata1",381,503,-81.5,-40,165,208,0],["pata3",536,502,-74.3,-40,159,209,0]],"S":{"ojo":[636.2,290.4],"boca":[722.8,355.9],"cuerno":[702.4,207.7],"ant":[[590.4,201.7],[634.2,191.6]],"cola":[285.8,426.9],"cuello":[573.1,355.1],"tubos":[[383,270,-6],[447,258,-3],[522,261,0]]},"parpado":[146.0,137.7],"suelo":667,"x0":260,"x1":782.9},"piezas":{"ojo_1":[-73.0,-73.0,146.0,146.0],"boca_1":[-94.0,-51.0,188,102],"cuerno_1":[-68.6,-147.9,130,172],"cola_1":[-222,-81.2,245,165],"ant1_1":[-40.7,-169.2,101,199],"ant2_1":[-35.1,-132.6,81,156],"ojo_2":[-73.5,-74.5,147.0,149.1],"boca_2":[-97.0,-50.0,194,100],"cuerno_2":[-70.1,-147.1,130,171],"cola_2":[-251,-67.2,274,134],"ant1_2":[-40.9,-172.5,108,203],"ant2_2":[-34.1,-140.2,79,165]}}};
-  var NRV = 2;   // versión de las imágenes (cache)
-  var NR_ON = false;   // apagado: el montaje con el kit no convenció
+  var NR = {"cromo":{"chasis":{"torso":[136,275,472,342],"cabeza":[406,242,339,315],"patas":[["pata3",268.4,535,-86.4,-62,192,229,1],["pata4",582.6,540,-84.6,-62,188,227,1],["pata1",184.7,567,-88.7,-62,197,236,0],["pata2",451.4,547,-95.4,-62,212,240,0]],"parpado":[149.0,149.0],"S":{"ojo":[566.0,401.5],"boca":[581.5,497.0],"cuerno":[622.5,304.3],"ant":[[466.6,276.2],[522.6,287.7]],"cola":[179.0,604.5],"cuello":[466,472],"tubos":[[193,375,-20],[268,333,-10],[363,315,-4]]},"suelo":735,"x0":136,"x1":745,"top":77,"xl":35},"piezas":{"ojo_1":[-81.0,-79.5,162,159],"boca_1":[-161.5,-88.0,323,176],"cuerno_1":[-61.5,-168.3,205,198],"ant1_1":[-88.6,-182.2,161,198],"ant2_1":[-100.7,-210.7,183,229],"cola_1":[-144.0,-319.5,180,355]}}};   // razas con robot modular (plasma: kit descartado)
+  var NRV = 4;   // versión de las imágenes (cache)
+  var NR_ON = true;
   function svgNuevo(genes, opts, cls, pp, id) {
     var D = NR[cls], ch = D.chasis, S = ch.S, f = function (v) { return (+v).toFixed(1); };
-    var s = 190 / (ch.suelo - ch.cabeza[1] + 110), tx = 124 - (ch.x0 - 140 + ch.x1) / 2 * s, ty = 201 - ch.suelo * s;
+    var alto = ch.top != null ? ch.suelo - ch.top : ch.suelo - ch.cabeza[1] + 110, s = 188 / alto, tx = 124 - ((ch.xl != null ? ch.xl : ch.x0 - 140) + ch.x1) / 2 * s, ty = 201 - ch.suelo * s;
     var tinte = TINTE[genes.col || 0], ft = tinte ? ' style="filter:' + tinte + '"' : '';
     var im = function (raza, k, b, x0, y0, est) { return '<image href="img/robots/' + raza + '/' + k + '.webp?v=' + NRV + '" x="' + f(x0 + b[0]) + '" y="' + f(y0 + b[1]) + '" width="' + f(b[2]) + '" height="' + f(b[3]) + '"' + (est || '') + '/>'; };
     // pieza de un hueco: de la raza del gen si ya está dibujada; si no, la de la raza del cuerpo
-    var pz = function (sl) { var c = NR[pp[sl].c] ? pp[sl].c : cls; return { r: c, v: pp[sl].v === 1 ? '2' : '1', P: NR[c].piezas }; };
+    var pz = function (sl) { var c = NR[pp[sl].c] ? pp[sl].c : cls, P = NR[c].piezas, v = pp[sl].v === 1 ? '2' : '1'; if (!P[{ ojos: 'ojo', antenas: 'ant1', boca: 'boca', cuerno: 'cuerno', cola: 'cola' }[sl] + '_' + v]) v = '1'; return { r: c, v: v, P: P }; };
     var en = function (p, cl, cont) { return '<g transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><g class="' + cl + '">' + cont + '</g></g>'; };
     var pieza = function (q, k, cl, p) { return en(p, cl, im(q.r, k + '_' + q.v, q.P[k + '_' + q.v], 0, 0)); };
     var pata = function (lejos) {
