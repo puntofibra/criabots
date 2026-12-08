@@ -1260,3 +1260,25 @@ html.modoPdf body{background:#05060f!important}
 .rb .nr-cuerno{animation:nrCuerno 3s ease-in-out infinite}
 @keyframes nrCuerno{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
 .rb.quieto .nr-parp{transform:scaleY(0)}
+
+/* parpadeo por fotogramas (ojos con ojoF) */
+.rb .nr-pf g{opacity:0;animation-duration:var(--pd,5s);animation-delay:var(--pdl,0s);animation-iteration-count:infinite;animation-timing-function:linear}
+@keyframes pfsimple1{0%{opacity:0}89.99%{opacity:0}90.00%{opacity:1}91.29%{opacity:1}91.30%{opacity:0}96.49%{opacity:0}96.50%{opacity:1}97.79%{opacity:1}97.80%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.simple .f1{animation-name:pfsimple1}
+@keyframes pfsimple2{0%{opacity:0}91.29%{opacity:0}91.30%{opacity:1}92.59%{opacity:1}92.60%{opacity:0}95.19%{opacity:0}95.20%{opacity:1}96.49%{opacity:1}96.50%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.simple .f2{animation-name:pfsimple2}
+@keyframes pfsimple3{0%{opacity:0}92.59%{opacity:0}92.60%{opacity:1}95.19%{opacity:1}95.20%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.simple .f3{animation-name:pfsimple3}
+@keyframes pfdoble1{0%{opacity:0}79.99%{opacity:0}80.00%{opacity:1}81.19%{opacity:1}81.20%{opacity:0}85.99%{opacity:0}86.00%{opacity:1}87.19%{opacity:1}87.20%{opacity:0}89.99%{opacity:0}90.00%{opacity:1}91.19%{opacity:1}91.20%{opacity:0}95.99%{opacity:0}96.00%{opacity:1}97.19%{opacity:1}97.20%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.doble .f1{animation-name:pfdoble1}
+@keyframes pfdoble2{0%{opacity:0}81.19%{opacity:0}81.20%{opacity:1}82.39%{opacity:1}82.40%{opacity:0}84.79%{opacity:0}84.80%{opacity:1}85.99%{opacity:1}86.00%{opacity:0}91.19%{opacity:0}91.20%{opacity:1}92.39%{opacity:1}92.40%{opacity:0}94.79%{opacity:0}94.80%{opacity:1}95.99%{opacity:1}96.00%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.doble .f2{animation-name:pfdoble2}
+@keyframes pfdoble3{0%{opacity:0}82.39%{opacity:0}82.40%{opacity:1}84.79%{opacity:1}84.80%{opacity:0}92.39%{opacity:0}92.40%{opacity:1}94.79%{opacity:1}94.80%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.doble .f3{animation-name:pfdoble3}
+@keyframes pflento1{0%{opacity:0}83.99%{opacity:0}84.00%{opacity:1}86.19%{opacity:1}86.20%{opacity:0}97.19%{opacity:0}97.20%{opacity:1}99.39%{opacity:1}99.40%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.lento .f1{animation-name:pflento1}
+@keyframes pflento2{0%{opacity:0}86.19%{opacity:0}86.20%{opacity:1}88.39%{opacity:1}88.40%{opacity:0}94.99%{opacity:0}95.00%{opacity:1}97.19%{opacity:1}97.20%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.lento .f2{animation-name:pflento2}
+@keyframes pflento3{0%{opacity:0}88.39%{opacity:0}88.40%{opacity:1}94.99%{opacity:1}95.00%{opacity:0}100%{opacity:0}}
+.rb .nr-pf.lento .f3{animation-name:pflento3}
+.rb.quieto .nr-pf g{opacity:0}
