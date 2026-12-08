@@ -127,11 +127,11 @@ var CX = (function () {
      Pura (6/6): x1,10 · Mezclas según su combinación de piezas dominantes (siempre la misma para la misma combinación):
      20 % débil x0,86 · 60 % normal x0,95 · 15 % buena x1,04 · 5 % ÉLITE x1,16 (las más buscadas). */
   var SINERGIA = {
-    pura:   { k: 'pura',   n: 'PURA',   m: 1.10, col: '#ffd23f' },
-    debil:  { k: 'debil',  n: 'DÉBIL',  m: 0.86, col: '#8a93a8' },
-    normal: { k: 'normal', n: 'NORMAL', m: 0.95, col: '#c9d2e6' },
-    buena:  { k: 'buena',  n: 'BUENA',  m: 1.04, col: '#19ff6a' },
-    elite:  { k: 'elite',  n: 'ÉLITE ★', m: 1.16, col: '#ff4fd8' }
+    pura:   { k: 'pura',   n: 'PURA',   m: 1.15, col: '#ffd23f' },
+    debil:  { k: 'debil',  n: 'DÉBIL',  m: 0.88, col: '#8a93a8' },
+    normal: { k: 'normal', n: 'NORMAL', m: 1.06, col: '#c9d2e6' },
+    buena:  { k: 'buena',  n: 'BUENA',  m: 1.22, col: '#19ff6a' },
+    elite:  { k: 'elite',  n: 'ÉLITE ★', m: 1.35, col: '#ff4fd8' }
   };
   function sinergia(genes) {
     if (!genes || !genes.p) return SINERGIA.normal;

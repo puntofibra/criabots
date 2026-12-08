@@ -385,7 +385,7 @@ function tcHTML(c, o) {
   return `<div class="tc ${o.cls || ''}" data-id="${c.id}" style="--cc:${huevo ? '#19ff6a' : colClase(c.clase)}">
     <span class="tcNum">#${c.num}</span>${etq}${dibujo(c)}
     <div class="tcNom">${esc(huevo ? (c.nombre || 'Huevo #' + c.num) : nomCr(c))}</div>
-    <div class="tcInfo">${huevo ? '<span class="clase" style="--cc:#56606c">Huevo</span>' : claseHTML(c.clase) + purezaHTML(g) + ((z => z.k === 'elite' || z.k === 'pura' ? `<span class="zTag" style="--zc:${z.col}">${z.k === 'elite' ? '★ ÉLITE' : 'PURA'}</span>` : '')(CX.sinergia(g))) + `<span>♥ ${c.crias}/${DATA.reglas.maxCrias || 7}</span>`}</div>
+    <div class="tcInfo">${huevo ? '<span class="clase" style="--cc:#56606c">Huevo</span>' : claseHTML(c.clase) + purezaHTML(g) + ((z => z.k !== 'normal' ? `<span class="zTag" style="--zc:${z.col}">${({ elite: '★ ÉLITE', pura: 'PURA', buena: '▲ BUENA', debil: '▼ DÉBIL' })[z.k]}</span>` : '')(CX.sinergia(g))) + `<span>♥ ${c.crias}/${DATA.reglas.maxCrias || 7}</span>`}</div>
     ${o.mercado ? `<div class="tcPrecio">${euros(c.precio)} €</div><div class="tcInfo">${c.dueno === 'TIENDA' ? '<span style="color:var(--v)">★ Tienda oficial</span>' : 'de ' + esc(c.duenoNombre)}</div>` : ''}
   </div>`;
 }
@@ -724,7 +724,7 @@ VISTAS.criaturas = div => {
 };
 function sinergiaHTML(g) {
   const z = CX.sinergia(g), pct = Math.round((z.m - 1) * 100);
-  return `<div class="sinergia s-${z.k}" style="--zc:${z.col}" title="Sinergia genética: multiplica su vida, su ataque, sus escudos y sus curas"><b>SINERGIA ${z.n}</b><small>${pct >= 0 ? '+' : ''}${pct} % de fuerza</small></div>`;
+  return `<div class="sinergia s-${z.k}" style="--zc:${z.col}" title="Sinergia genética: multiplica su vida, su ataque, sus escudos y sus curas"><b>SINERGIA ${z.n}</b><small>${pct >= 0 ? '+' : ''}${pct} % de fuerza${({ elite: ' · mucho mejor que un puro', buena: ' · mejor que un puro', normal: ' · algo menos que un puro', debil: ' · mezcla floja' })[z.k] || ''}</small></div>`;
 }
 function statsHTML(g) {
   const s = CX.stats(g), max = { hp: 61, vel: 61, hab: 47, mor: 61 };
@@ -1149,7 +1149,7 @@ document.addEventListener('pointerdown', () => Son.init(), { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ---- actualización automática: si hay una versión nueva, se recarga sola cuando no estás en combate ---- */
-const VERSION = 72;   // subir este número (y version.json) en cada actualización
+const VERSION = 73;   // subir este número (y version.json) en cada actualización
 let nuevaVersion = 0, actualizando = false, ultVer = 0;
 function compruebaVersion(forzar) {
   if (actualizando || (!forzar && Date.now() - ultVer < 30000)) return; ultVer = Date.now();
