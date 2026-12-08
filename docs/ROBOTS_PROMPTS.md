@@ -635,3 +635,59 @@ Piezas intercambiables de esta versión:
 
 Mismo nivel de detalle y robustez que la guía. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombra en el suelo, sin texto, sin números y sin etiquetas.
 ```
+
+## PARPADEO: prompts de los ojos (adjuntar img/robots/ojos/ojos_<raza>.png)
+
+**Ojos de Plasma**
+```
+Te adjunto los dos OJOS de la raza PLASMA de mi videojuego (a la izquierda el de la versión 1 y a la derecha el de la versión 2). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con la ANIMACIÓN DE PARPADEO de los dos ojos en fotogramas: DOS FILAS (arriba el ojo de la izquierda y abajo el de la derecha) y en cada fila 4 fotogramas del mismo ojo, de izquierda a derecha: 1) abierto, igual que el adjunto; 2) el párpado tapa un tercio de la lente; 3) tapa dos tercios; 4) cerrado del todo.
+
+El ojo (el aro metálico y la lente) tiene que ser EXACTAMENTE igual en los 4 fotogramas: mismo tamaño, misma posición dentro de su casilla y mismo dibujo. Solo cambia el párpado: una tapa curva de metal ennegrecido con grietas de lava naranja que baja desde arriba por dentro del aro tapando la lente, con el borde de abajo curvo y una fina línea de luz rojo-naranja.
+
+Los 8 fotogramas en una cuadrícula regular de 4 columnas y 2 filas, todos del mismo tamaño, bien separados y sin tocarse. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombras, sin texto y sin números.
+```
+
+**Ojos de Voltio**
+```
+Te adjunto los dos OJOS de la raza VOLTIO de mi videojuego (a la izquierda el de la versión 1 y a la derecha el de la versión 2). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con la ANIMACIÓN DE PARPADEO de los dos ojos en fotogramas: DOS FILAS (arriba el ojo de la izquierda y abajo el de la derecha) y en cada fila 4 fotogramas del mismo ojo, de izquierda a derecha: 1) abierto, igual que el adjunto; 2) el párpado tapa un tercio de la lente; 3) tapa dos tercios; 4) cerrado del todo.
+
+El ojo (el aro metálico y la lente) tiene que ser EXACTAMENTE igual en los 4 fotogramas: mismo tamaño, misma posición dentro de su casilla y mismo dibujo. Solo cambia el párpado: una tapa curva de metal amarillo con franjas de advertencia negras que baja desde arriba por dentro del aro tapando la lente, con el borde de abajo curvo y una fina línea de luz amarilla.
+
+Los 8 fotogramas en una cuadrícula regular de 4 columnas y 2 filas, todos del mismo tamaño, bien separados y sin tocarse. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombras, sin texto y sin números.
+```
+
+**Ojos de Bio**
+```
+Te adjunto los dos OJOS de la raza BIO de mi videojuego (a la izquierda el de la versión 1 y a la derecha el de la versión 2). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con la ANIMACIÓN DE PARPADEO de los dos ojos en fotogramas: DOS FILAS (arriba el ojo de la izquierda y abajo el de la derecha) y en cada fila 4 fotogramas del mismo ojo, de izquierda a derecha: 1) abierto, igual que el adjunto; 2) el párpado tapa un tercio de la lente; 3) tapa dos tercios; 4) cerrado del todo.
+
+El ojo (el aro metálico y la lente) tiene que ser EXACTAMENTE igual en los 4 fotogramas: mismo tamaño, misma posición dentro de su casilla y mismo dibujo. Solo cambia el párpado: una tapa curva de corteza de madera con musgo verde que baja desde arriba por dentro del aro tapando la lente, con el borde de abajo curvo y una fina línea de luz verde.
+
+Los 8 fotogramas en una cuadrícula regular de 4 columnas y 2 filas, todos del mismo tamaño, bien separados y sin tocarse. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombras, sin texto y sin números.
+```
+
+**Ojos de Cromo**
+```
+Te adjunto los dos OJOS de la raza CROMO de mi videojuego (a la izquierda el de la versión 1 y a la derecha el de la versión 2). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con la ANIMACIÓN DE PARPADEO de los dos ojos en fotogramas: DOS FILAS (arriba el ojo de la izquierda y abajo el de la derecha) y en cada fila 4 fotogramas del mismo ojo, de izquierda a derecha: 1) abierto, igual que el adjunto; 2) el párpado tapa un tercio de la lente; 3) tapa dos tercios; 4) cerrado del todo.
+
+El ojo (el aro metálico y la lente) tiene que ser EXACTAMENTE igual en los 4 fotogramas: mismo tamaño, misma posición dentro de su casilla y mismo dibujo. Solo cambia el párpado: una tapa curva de acero cromado gris plata con remaches que baja desde arriba por dentro del aro tapando la lente, con el borde de abajo curvo y una fina línea de luz azul hielo.
+
+Los 8 fotogramas en una cuadrícula regular de 4 columnas y 2 filas, todos del mismo tamaño, bien separados y sin tocarse. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombras, sin texto y sin números.
+```
+
+**Ojos de Cuántico**
+```
+Te adjunto los dos OJOS de la raza CUÁNTICO de mi videojuego (a la izquierda el de la versión 1 y a la derecha el de la versión 2). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con la ANIMACIÓN DE PARPADEO de los dos ojos en fotogramas: DOS FILAS (arriba el ojo de la izquierda y abajo el de la derecha) y en cada fila 4 fotogramas del mismo ojo, de izquierda a derecha: 1) abierto, igual que el adjunto; 2) el párpado tapa un tercio de la lente; 3) tapa dos tercios; 4) cerrado del todo.
+
+El ojo (el aro metálico y la lente) tiene que ser EXACTAMENTE igual en los 4 fotogramas: mismo tamaño, misma posición dentro de su casilla y mismo dibujo. Solo cambia el párpado: una tapa curva de placa blanca con un borde de cristal cian que baja desde arriba por dentro del aro tapando la lente, con el borde de abajo curvo y una fina línea de luz cian.
+
+Los 8 fotogramas en una cuadrícula regular de 4 columnas y 2 filas, todos del mismo tamaño, bien separados y sin tocarse. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombras, sin texto y sin números.
+```
+
+**Ojos de Sombra**
+```
+Te adjunto los dos OJOS de la raza SOMBRA de mi videojuego (a la izquierda el de la versión 1 y a la derecha el de la versión 2). Crea una imagen PNG con fondo TRANSPARENTE (sin fondo), formato horizontal 1536x1024, con la ANIMACIÓN DE PARPADEO de los dos ojos en fotogramas: DOS FILAS (arriba el ojo de la izquierda y abajo el de la derecha) y en cada fila 4 fotogramas del mismo ojo, de izquierda a derecha: 1) abierto, igual que el adjunto; 2) el párpado tapa un tercio de la lente; 3) tapa dos tercios; 4) cerrado del todo.
+
+El ojo (el aro metálico y la lente) tiene que ser EXACTAMENTE igual en los 4 fotogramas: mismo tamaño, misma posición dentro de su casilla y mismo dibujo. Solo cambia el párpado: una tapa curva de metal negro con bordes afilados que baja desde arriba por dentro del aro tapando la lente, con el borde de abajo curvo y una fina línea de luz magenta.
+
+Los 8 fotogramas en una cuadrícula regular de 4 columnas y 2 filas, todos del mismo tamaño, bien separados y sin tocarse. Fondo completamente transparente, sin brillos ni halos fuera del contorno, sin sombras, sin texto y sin números.
+```
