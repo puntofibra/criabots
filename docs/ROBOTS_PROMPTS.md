@@ -13,7 +13,7 @@ Crea una imagen PNG con fondo TRANSPARENTE (sin fondo, canal alfa), formato hori
 
 Estilo: dibujo cartoon de videojuego móvil de alta calidad con contorno negro definido, robot futurista y simpático como un robot mascota: carcasa redondeada de placas blancas y gris claro brillante, juntas en gris oscuro, finas líneas de luz neutra blanco azulado (sin colores).
 
-MITAD IZQUIERDA: el robot MONTADO completo: un cuadrúpedo ROBUSTO, macizo y con peso, como una pequeña bestia blindada (nada de perrito flaco): torso grande, ancho y alto, muy blindado; cabeza GRANDE y maciza, casi tan alta como el torso, pegada al cuerpo con un cuello corto y grueso; 4 patas cortas, gruesas y fuertes con pies anchos, rectas y bien apoyadas en una línea horizontal. Proporciones aproximadas: el torso y la cabeza juntos ocupan unos dos tercios de la altura total y las patas solo un tercio.
+MITAD IZQUIERDA: el robot MONTADO completo: un pequeño DINOSAURIO o DRAGÓN robot cuadrúpedo, ROBUSTO, macizo y con peso, como un anquilosaurio o un dragoncito rechoncho y blindado (nada de perro): torso grande, ancho y alto, muy blindado; cabeza GRANDE y maciza, casi tan alta como el torso, pegada al cuerpo con un cuello corto y grueso; 4 patas cortas, gruesas y fuertes con pies anchos, rectas y bien apoyadas en una línea horizontal. Proporciones aproximadas: el torso y la cabeza juntos ocupan unos dos tercios de la altura total y las patas solo un tercio.
 
 MITAD DERECHA: el DESPIECE EXACTO de ese mismo robot: cada pieza suelta, idéntica a como está puesta en el montado (mismo tamaño, mismo dibujo y misma orientación, sin girarla), bien separadas y sin tocarse:
 - CABEZA sola (con su hueco del ojo vacío y sus placas de anclaje vacías)
