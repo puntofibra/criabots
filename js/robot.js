@@ -235,6 +235,7 @@ var ROBOT = (function () {
      Guía y prompts: docs/ROBOTS_PROMPTS.md. Coordenadas en px de las láminas originales. */
   var NR = {"plasma":{"chasis":{"torso":[100,300,813,527],"cabeza":[793,84,584,532],"patas":[["pata2",460,762,-145,-73,218,380,1],["pata3",840,756,-145,-73,219,380,1],["pata1",322,767,-145,-73,232,387,0],["pata4",732,768,-145,-73,237,384,0]],"parpado":[-124.66000000000001,-126.5,249.32000000000002,253.0],"S":{"ojo":[1147,345],"boca":[1203,499],"cuerno":[1217,164],"ant":[[896,192],[1033,126]],"cola":[176,644],"cuello":[870,553],"tubos":[[361,392,-10],[507,362,-7],[660,344,-4]]}},"piezas":{"ojo_1":[-123.0,-128.2,246.0,256.5],"boca_1":[-116.2,-56.9,232.4,113.9],"cuerno_1":[-32.0,-222.0,266,295],"cola_1":[-390.0,-225.0,417,297],"ant1_a":[-64.0,-276.9,128,301],"ant1_b":[-64.0,-276.0,128,300],"ojo_2":[-123.0,-129.2,246.0,258.4],"boca_2":[-121.7,-63.6,243.4,127.1],"cuerno_2":[-30.0,-215.0,280,287],"cola_2":[-375.0,-205.0,401,267],"ant2_a":[-71.0,-223.6,142,243],"ant2_b":[-66.0,-227.2,132,247]}}};
   var NRV = 1;   // versión de las imágenes (cache)
+  var NR_ON = false;   // apagado hasta tener el KIT nuevo (el primer montaje no convenció)
   function svgNuevo(genes, opts, cls, pp, id) {
     var D = NR[cls], ch = D.chasis, S = ch.S, f = function (v) { return (+v).toFixed(1); };
     var s = 188 / (ch.cabeza[0] + ch.cabeza[2] - ch.torso[0]), tx = 124 - (ch.torso[0] + ch.cabeza[0] + ch.cabeza[2]) / 2 * s, ty = 201 - 1078 * s;
@@ -297,7 +298,7 @@ var ROBOT = (function () {
       '<ellipse class="hv-aro a1" cx="122" cy="202" rx="62" ry="9" fill="none" stroke="' + K.col2 + '" stroke-width="1.1" stroke-dasharray="46 14 6 14" opacity=".7"/>' +
       '<ellipse class="hv-aro a2" cx="122" cy="202" rx="48" ry="7" fill="none" stroke="' + K.col + '" stroke-width=".8" stroke-dasharray="3 6" opacity=".55"/></g>' +
       '<ellipse cx="124" cy="201" rx="54" ry="6.5" fill="url(#cs' + id + ')"/></g>' +
-      '<g class="rb-cuerpo">' + (NR[cls] ? svgNuevo(genes, opts, cls, pp, id) :
+      '<g class="rb-cuerpo">' + (NR_ON && NR[cls] ? svgNuevo(genes, opts, cls, pp, id) :
       (pura ? '<g class="rb-fx">' + efectos + '</g>' + pieza('pura_' + cls, PURA[cls]) + parpado(cls, id, 'cuerpo_' + cls) :
       '<g class="rb-cola' + (COLA_FRENTE[pp.cola.c] && !v2('cola') ? ' fija' : '') + '">' + pieza('cola_' + (COLA[pp.cola.c] ? pp.cola.c + (v2('cola') ? '_2' : '') : cls), COLA[pp.cola.c] || COLA[cls]) + '</g>' +
       '<g class="rb-fx">' + efectos + '</g>' +
