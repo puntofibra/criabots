@@ -404,7 +404,7 @@ Te adjunto una imagen de REFERENCIA DE ESTILO: un robot-criatura de mi juego. Qu
 
 Crea una imagen PNG con fondo TRANSPARENTE (sin fondo, canal alfa), formato horizontal 1536x1024, que sea una HOJA DE MONTAJE de un robot-criatura para videojuego, todo a la MISMA ESCALA y en vista de PERFIL PURO (lateral exacto, sin perspectiva), mirando hacia la DERECHA.
 
-EL ROBOT: una bestia robot cuadrúpeda tipo dinosaurio acorazado (como un anquilosaurio o un triceratops pequeño), MUY ROBUSTA: cuerpo grande, bajo, ancho y pesado, cubierto de placas de blindaje gruesas; cabeza GRANDE y maciza unida al cuerpo con un cuello corto y grueso; 4 patas cortas, gruesas y fuertes, con pies anchos y garras metálicas, bien plantadas en el suelo. Carcasa en blanco y gris metálico neutro, juntas gris oscuro y finas líneas de luz blanco azulado (sin colores de raza). Estilo cartoon de videojuego de alta calidad con contorno negro definido.
+EL ROBOT: un robot cuadrúpedo con la complexión de un BULLDOG INGLÉS: pequeñito, gordo, cabezón y muy robusto. CABEZA ENORME y ancha (casi tan grande como el cuerpo), con morro chato y mandíbula ancha y fuerte, pegada al cuerpo con un cuello muy corto y grueso; cuerpo corto, ancho, bajo y pesado, con el pecho ancho y cubierto de placas de blindaje gruesas; 4 patas cortas, gruesas y separadas, con pies anchos y garras metálicas, bien plantadas en el suelo. Carcasa en blanco y gris metálico neutro, juntas gris oscuro y finas líneas de luz blanco azulado (sin colores de raza). Estilo cartoon de videojuego de alta calidad con contorno negro definido.
 
 MITAD IZQUIERDA: el robot MONTADO, completo.
 
