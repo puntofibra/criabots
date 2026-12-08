@@ -5,7 +5,7 @@
 const CFG = {
   API: 'https://script.google.com/macros/s/AKfycbzcvbIi3O4cTPtVQlPJ-EZXpalqK4L6IUtMQjGqsz-DAoorGUqyi_4l-KG3Ii8DFSkX/exec',
   GOOGLE: '454055120059-nuhaop4r62urc3u036cc3grpqo71ulg7.apps.googleusercontent.com',
-  URL: 'https://puntofibra.github.io/criaturix/',
+  URL: 'https://puntofibra.github.io/criabots/',
   WHATSAPP: '34633200100'
 };
 
@@ -1145,7 +1145,7 @@ document.addEventListener('pointerdown', () => Son.init(), { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ---- actualización automática: si hay una versión nueva, se recarga sola cuando no estás en combate ---- */
-const VERSION = 69;   // subir este número (y version.json) en cada actualización
+const VERSION = 70;   // subir este número (y version.json) en cada actualización
 let nuevaVersion = 0, actualizando = false, ultVer = 0;
 function compruebaVersion(forzar) {
   if (actualizando || (!forzar && Date.now() - ultVer < 30000)) return; ultVer = Date.now();

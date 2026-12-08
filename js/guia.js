@@ -195,7 +195,7 @@
       ['Juega todos los días', 'Tus combates con premio se recargan cada día: no los dejes sin usar.']];
     const s10 = sec('10', 'pro', 'CONSEJOS PRO', 'Lo que saben los jugadores del top del ranking.', `<div class="gConsejos">${consejos.map(([t, d], i) => `<div><span>${String(i + 1).padStart(2, '0')}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
       <div class="gFinal"><div class="gFinalBots">${bot(pura('plasma', 0))}${bot(pura('cuantico', 0))}${bot(pura('cromo', 0))}</div><h2>¿LISTO PARA LA ARENA?</h2><p>Ahora ya sabes todo lo que hay que saber. ¡A combatir!</p>
-      ${pdf ? '<p class="gPie">puntofibra.github.io/criaturix</p>' : '<div class="gHeroBtns" style="justify-content:center"><button class="btn grande" id="gCombatir">⚔ COMBATIR</button><a class="btn oro" href="guia/criaturix-guia.pdf?v=1" download="Guia-CRIABOTS.pdf">⤓ DESCARGAR PDF</a></div>'}</div>`);
+      ${pdf ? '<p class="gPie">puntofibra.github.io/criabots</p>' : '<div class="gHeroBtns" style="justify-content:center"><button class="btn grande" id="gCombatir">⚔ COMBATIR</button><a class="btn oro" href="guia/criaturix-guia.pdf?v=1" download="Guia-CRIABOTS.pdf">⤓ DESCARGAR PDF</a></div>'}</div>`);
 
     return `<div class="guia ${pdf ? 'gPdf' : ''}">${portada}${pdf ? '' : indice}${s1}${s2}${s3}${s4}${s5}${s6}${s7}${s8}${s9}${s10}</div>`;
   }

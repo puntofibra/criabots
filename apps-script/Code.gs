@@ -7,7 +7,7 @@ const TZ = 'Europe/Madrid';
 const ADMIN_EMAIL = 'futurmovil.com@gmail.com';
 const GOOGLE_CLIENT_ID = '454055120059-nuhaop4r62urc3u036cc3grpqo71ulg7.apps.googleusercontent.com';
 const MYPOS = 'https://mypos.com/@futurmovil/';
-const WEB = 'https://puntofibra.github.io/criaturix/';
+const WEB = 'https://puntofibra.github.io/criabots/';
 
 const CAB_U = ['Id', 'Usuario', 'Email', 'Hash', 'Sal', 'Creado', 'UltimoAcceso', 'Google', 'Token', 'TokenExpira', 'CodigoRec', 'CodigoExpira',
   'Chips', 'Creditos', 'Elo', 'Victorias', 'Derrotas', 'Equipo', 'Etapa', 'EnergiaFecha', 'EnergiaUsada'];
