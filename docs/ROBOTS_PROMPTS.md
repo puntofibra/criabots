@@ -24,7 +24,7 @@ MITAD DERECHA: el DESPIECE EXACTO de ese mismo robot: cada pieza suelta, idénti
 
 Reglas de encaje (MUY IMPORTANTE, para poder intercambiar piezas entre robots):
 1. OJO: la cabeza tiene un hueco redondo grande; el ojo es una lente redonda con un aro metálico grueso un poco MÁS GRANDE que el hueco, que lo tapa entero.
-2. BOCA: en el morro, debajo del ojo, hay una placa de anclaje rectangular plana; la boca es un módulo de mandíbula que tapa esa placa entera y forma la parte de abajo del morro, integrada en la forma de la cabeza (no un parche pegado encima).
+2. BOCA: el morro es ancho y la boca tiene MUCHO espacio: debajo del ojo, ocupando toda la parte de abajo y delantera de la cabeza, hay una placa de anclaje plana grande; la boca es un módulo de mandíbula grande que tapa esa placa entera y forma toda la parte de abajo del morro, integrada en la forma de la cabeza (no un parche pegado encima).
 3. CUERNO: sale de una placa redonda plana en lo alto de la frente; el cuerno tiene en su base un collar redondo un poco más grande que la placa, que la tapa entera.
 4. ANTENAS: dos placas redondas planas pequeñas arriba y detrás de la cabeza; cada antena tiene en su base un collar que tapa su placa entera.
 5. COLA: una placa redonda plana en la parte trasera del torso, a media altura; la cola nace de un collar que tapa esa placa entera y se extiende hacia atrás (hacia la izquierda).
